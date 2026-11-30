@@ -168,7 +168,7 @@ Três carreiras vieram com o fim novo que o Transfermarkt já registra: Salah no
 Trabzonspor (agosto de 2026), Lewandowski no Chicago Fire (julho de 2026) e
 Thiago Silva de volta ao Fluminense depois de meio ano no Porto.
 
-### 2. A régua do nível: cinco rodadas aplicadas
+### 2. A régua do nível: seis rodadas aplicadas
 
 O cliente recusou as visualizações da Wikipédia e escolheu a régua por
 amostragem: ele marca uma amostra, e os pesos de cada dado saem das marcações
@@ -211,12 +211,23 @@ fuso (ver "A agenda" no README).
   698 dos 900 no nível que ele marcou, 89 mudaram de nível, e a agenda foi
   refeita a partir de 29/11 (o Cleber, difícil de 28/11, virou intermediário,
   mas o dia já estava no ar nos fusos adiantados e ficou como estava).
+- **6ª, às cegas (30/11)**: 70 charadas — os 37 que só estavam num nível pela
+  cota (27 no intermediário que a régua punha no difícil, 10 no fácil que ela
+  punha no intermediário) e os 33 mais obscuros do difícil, para ele escolher
+  quem trocar por gente da reserva. Dos 27, 15 foram para o difícil e 3 saíram;
+  dos 10, 7 subiram; dos 33, 15 saíram. Os 18 que saíram deram lugar a 18 da
+  reserva de 24/11 (de Marcos Leonardo a Brenner); Tiquinho Soares, Walter e
+  Michael travaram em clube fora do catálogo, e o Rafael goleiro ficou fora por
+  ser homônimo do Rafael lateral. O Marcelo Moreno entrou com esse nome
+  (`nomes-fixos.mjs`; o Transfermarkt diz Marcelo Martins). Aplicada no mesmo
+  dia: 729 dos 900 no nível que ele marcou, agenda refeita a partir de 2/12.
 
 A régua tem dez dados: os jogos pelos clubes do Brasil entraram na terceira
 rodada, a **procura na Wikipédia em português** em 24/11 e o **número de
 escudos do mural** com a rodada às cegas — o único que mede a charada, e não a
-fama. Em validação cruzada de dez partes, sem cota, ela acerta o nível de 61%
-das 698 marcações (6 erram por dois níveis) e de 62,5% das charadas às cegas.
+fama. Em validação cruzada de dez partes, sem cota, ela acerta o nível de 60%
+das 729 marcações (7 erram por dois níveis) e de 59,5% das 252 charadas às
+cegas.
 A medida antiga, com a cota de um terço, deu 63% de 554 na quarta e deixou de
 servir: com as marcações da quinta sobram 28 vagas de intermediário para 202
 sem marcação, e ela passou a medir a cota (README, "O nível"). Ela ainda erra
@@ -240,9 +251,11 @@ Depois da busca: 300 por nível; o fácil tinha 127 dele e 173 da régua, dos
 quais 39 completavam o terço. **Depois da rodada às cegas o gargalo foi para o
 intermediário**: o fácil tem 160 dele e 140 da régua, só 10 para fechar o
 terço; o intermediário tem 272 dele e 27 que a régua punha no difícil
-(estrangeiros como van Bommel, Mario Gómez, Ramsey, Makélélé, Materazzi). Por
-natureza, sem cota: 220 fáceis, 356 intermediários, 317 difíceis e 7 que ela
-tiraria. Ficaram de fora de propósito, e a reserva diz
+(estrangeiros como van Bommel, Mario Gómez, Ramsey, Makélélé, Materazzi).
+**A sexta rodada resolveu**: hoje só 3 do fácil completam o terço (Marcos
+Leonardo, Savarino, Gabriel Menino) e nenhum do intermediário ou do difícil
+está fora do nível natural. Por natureza, sem cota: 223 fáceis, 372
+intermediários, 297 difíceis e 8 que ela tiraria. Ficaram de fora de propósito, e a reserva diz
 por quê: Marcos e Breno Bidon (um clube só), Allan e Wesley (homônimos), Bruno
 goleiro e Fernando Diniz (procura que não é pela carreira de jogador).
 

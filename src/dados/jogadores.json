@@ -255,7 +255,6 @@
   {
     "id": "marcelo-vieira-da-silva-junior",
     "nome": "Marcelo",
-    "complemento": "Lateral, Real Madrid",
     "apelidos": ["marcelo vieira da silva júnior","marcelo"],
     "nivel": "facil",
     "clubes": ["fluminense","real-madrid","olympiacos-piraeus","fluminense"],
@@ -814,7 +813,7 @@
     "id": "mark-van-bommel",
     "nome": "Mark van Bommel",
     "apelidos": ["mark van bommel"],
-    "nivel": "intermediario",
+    "nivel": "dificil",
     "clubes": ["fortuna-sittard","psv","barcelona","bayern","milan","psv"],
     "dicas": ["Meio-campista nascido na Holanda em 1977.","Campeão da Champions League de 2006 pelo Barcelona. O clube em que mais jogou foi o PSV: mais de 250 jogos e mais de 60 gols. O nome começa com M."],
     "verificado": true,
@@ -1463,17 +1462,6 @@
     "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/3110"
   },
   {
-    "id": "marcelo-antonio-guedes-filho",
-    "nome": "Marcelo",
-    "complemento": "Zagueiro, Olympique Lyon",
-    "apelidos": ["marcelo antônio guedes filho","marcelo"],
-    "nivel": "dificil",
-    "clubes": ["santos","wisla-krakow","psv","hannover","besiktas","olympique-lyon","bordeaux","western-sydney-wanderers-football-club"],
-    "dicas": ["Zagueiro brasileiro nascido em 1987.","Campeão turco de 2016 e 2017 pelo Beşiktaş. Fez mais de 150 jogos pelo Olympique Lyon. O nome começa com M."],
-    "verificado": true,
-    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/52920"
-  },
-  {
     "id": "jemerson",
     "nome": "Jemerson",
     "apelidos": ["jemerson"],
@@ -1575,16 +1563,6 @@
     "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/27376"
   },
   {
-    "id": "ueslei",
-    "nome": "Uéslei",
-    "apelidos": ["uéslei"],
-    "nivel": "dificil",
-    "clubes": ["bahia","nagoya-grampus","bahia","clube-atletico-mineiro","sanfrecce-hiroshima","oita-trinita"],
-    "dicas": ["Centroavante brasileiro nascido em 1972.","O clube em que mais jogou foi o Nagoya Grampus: mais de 150 jogos e mais de 100 gols. Marcou mais de 150 gols na carreira. O nome começa com U."],
-    "verificado": true,
-    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/86199"
-  },
-  {
     "id": "jenilson-angelo-de-souza",
     "nome": "Júnior",
     "complemento": "Lateral, São Paulo",
@@ -1659,7 +1637,7 @@
     "id": "mario-gomez",
     "nome": "Mario Gómez",
     "apelidos": ["mario gómez"],
-    "nivel": "intermediario",
+    "nivel": "dificil",
     "clubes": ["stuttgart","bayern","fiorentina","besiktas","wolfsburg","stuttgart"],
     "dicas": ["Centroavante nascido na Alemanha em 1985.","Campeão da Champions League de 2013 pelo Bayern de Munique. Fez mais de 200 jogos e mais de 100 gols pelo Stuttgart. O nome começa com M."],
     "verificado": true,
@@ -1819,7 +1797,7 @@
     "id": "raul-albiol",
     "nome": "Raúl Albiol",
     "apelidos": ["raúl albiol"],
-    "nivel": "intermediario",
+    "nivel": "dificil",
     "clubes": ["getafe","valencia","real-madrid","napoli","villarreal","pisa"],
     "dicas": ["Zagueiro nascido na Espanha em 1985.","Campeão do mundo em 2010. Fez mais de 200 jogos pelo Napoli. O nome começa com R."],
     "verificado": true,
@@ -1869,7 +1847,7 @@
     "id": "marouane-fellaini",
     "nome": "Marouane Fellaini",
     "apelidos": ["marouane fellaini"],
-    "nivel": "intermediario",
+    "nivel": "dificil",
     "clubes": ["standard-liege","everton","manchester-united","shandong-luneng"],
     "dicas": ["Meio-campista nascido na Bélgica em 1987.","Campeão da Liga Europa de 2017 pelo Manchester United. Fez mais de 150 jogos e mais de 30 gols pelo Everton. O nome começa com M."],
     "verificado": true,
@@ -2039,7 +2017,7 @@
     "id": "luke-shaw",
     "nome": "Luke Shaw",
     "apelidos": ["luke shaw"],
-    "nivel": "intermediario",
+    "nivel": "dificil",
     "clubes": ["southampton","manchester-united"],
     "dicas": ["Lateral nascido na Inglaterra em 1995.","Marcou na final da Eurocopa de 2020. Campeão da Liga Europa de 2017 pelo Manchester United. O nome começa com L."],
     "verificado": true,
@@ -2119,7 +2097,7 @@
     "id": "nacho",
     "nome": "Nacho",
     "apelidos": ["nacho"],
-    "nivel": "intermediario",
+    "nivel": "dificil",
     "clubes": ["real-madrid","al-qadsiah"],
     "dicas": ["Zagueiro nascido na Espanha em 1990.","Campeão da Champions League 6 vezes pelo Real Madrid. Fez mais de 350 jogos e mais de 10 gols pelo Real Madrid. O nome começa com N."],
     "verificado": true,
@@ -2210,7 +2188,7 @@
     "id": "antonio-conte",
     "nome": "Antonio Conte",
     "apelidos": ["antonio conte"],
-    "nivel": "intermediario",
+    "nivel": "dificil",
     "clubes": ["lecce","juventus"],
     "dicas": ["Meio-campista nascido na Itália em 1969.","Campeão da Champions League de 1996 pela Juventus. O clube em que mais jogou foi a Juventus: mais de 400 jogos e mais de 40 gols. O nome começa com A."],
     "verificado": true,
@@ -2265,16 +2243,6 @@
     "dicas": ["Volante nascido na Itália em 1983.","Campeão do mundo em 2006. O clube em que mais jogou foi a Roma: mais de 600 jogos e mais de 60 gols. O nome começa com D."],
     "verificado": true,
     "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/5947"
-  },
-  {
-    "id": "denis-cheryshev",
-    "nome": "Denis Cheryshev",
-    "apelidos": ["denis cheryshev"],
-    "nivel": "dificil",
-    "clubes": ["real-madrid","sevilla","villarreal","real-madrid","valencia","villarreal","valencia","venezia","panionios","enosi-neon-ypsona-digenis-ipsona"],
-    "dicas": ["Ponta nascido na União Soviética em 1990, que defendeu a seleção russa.","Campeão da Liga Europa de 2014 pelo Sevilla. Disputou a Copa do Mundo de 2018. O nome começa com D."],
-    "verificado": true,
-    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/98322"
   },
   {
     "id": "enner-valencia",
@@ -3605,7 +3573,7 @@
     "id": "luizao",
     "nome": "Luizão",
     "apelidos": ["luizão"],
-    "nivel": "facil",
+    "nivel": "intermediario",
     "clubes": ["guarani-futebol-clube","parana-clube","guarani-futebol-clube","palmeiras","deportivo-a-coruna","vasco","corinthians","gremio","hertha-bsc","botafogo","sao-paulo","nagoya-grampus","santos","flamengo","associacao-desportiva-sao-caetano","guaratingueta-futebol-ltda","rio-branco-esporte-clube"],
     "dicas": ["Centroavante brasileiro nascido em 1975.","Marcou 2 gols na final da Libertadores de 1998. Campeão do mundo em 2002. O nome começa com L."],
     "verificado": true,
@@ -3805,7 +3773,7 @@
     "id": "diego-milito",
     "nome": "Diego Milito",
     "apelidos": ["diego milito"],
-    "nivel": "intermediario",
+    "nivel": "dificil",
     "clubes": ["racing","genoa","zaragoza","genoa","inter","racing"],
     "dicas": ["Centroavante nascido na Argentina em 1979.","Marcou 2 gols na final da Champions League de 2010. Fez mais de 200 jogos e mais de 50 gols pelo Racing. O nome começa com D."],
     "verificado": true,
@@ -4699,7 +4667,7 @@
     "id": "eric-dier",
     "nome": "Eric Dier",
     "apelidos": ["eric dier"],
-    "nivel": "intermediario",
+    "nivel": "dificil",
     "clubes": ["sporting-cp","hotspur","bayern","monaco"],
     "dicas": ["Zagueiro nascido na Inglaterra em 1994.","O clube em que mais jogou foi o Tottenham: mais de 350 jogos e mais de 10 gols. Vestiu a camisa da seleção inglesa 49 vezes e marcou 3 gols. O nome começa com E."],
     "verificado": true,
@@ -4734,16 +4702,6 @@
     "dicas": ["Lateral nascido na França em 1998.","O clube em que mais jogou foi o Barcelona: mais de 150 jogos e mais de 10 gols. Vestiu a camisa da seleção francesa 58 vezes. O nome começa com J."],
     "verificado": true,
     "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/411975"
-  },
-  {
-    "id": "rodrigo-ely",
-    "nome": "Rodrigo Ely",
-    "apelidos": ["rodrigo ely"],
-    "nivel": "intermediario",
-    "clubes": ["reggina-1914","associazione-sportiva-varese-1910","unione-sportiva-avellino-1912","milan","alaves","almeria","gremio","almeria"],
-    "dicas": ["Zagueiro brasileiro nascido em 1993.","É de Lajeado. Fez mais de 80 jogos pelo Alavés. O nome começa com R."],
-    "verificado": true,
-    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/176140"
   },
   {
     "id": "lucas-hernandez",
@@ -4804,16 +4762,6 @@
     "dicas": ["Goleiro nascido na Suíça em 1988.","O clube em que mais jogou foi o Bor. M'gladbach: mais de 300 jogos. Vestiu a camisa da seleção suíça 94 vezes. O nome começa com Y."],
     "verificado": true,
     "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/42205"
-  },
-  {
-    "id": "andreas-christensen",
-    "nome": "Andreas Christensen",
-    "apelidos": ["andreas christensen"],
-    "nivel": "intermediario",
-    "clubes": ["bor-m-gladbach","chelsea","barcelona"],
-    "dicas": ["Zagueiro nascido na Dinamarca em 1996.","O clube em que mais jogou foi o Chelsea: mais de 150 jogos. Vestiu a camisa da seleção dinamarquesa 82 vezes e marcou 4 gols. O nome começa com A."],
-    "verificado": true,
-    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/196948"
   },
   {
     "id": "aymeric-laporte",
@@ -4899,7 +4847,7 @@
     "id": "david-ospina",
     "nome": "David Ospina",
     "apelidos": ["david ospina"],
-    "nivel": "intermediario",
+    "nivel": "dificil",
     "clubes": ["corporacion-deportiva-club-atletico-nacional","nice","arsenal","napoli","al-nassr","corporacion-deportiva-club-atletico-nacional","atlante"],
     "dicas": ["Goleiro nascido na Colômbia em 1988.","Fez mais de 150 jogos pelo Nice. Vestiu a camisa da seleção colombiana 131 vezes. O nome começa com D."],
     "verificado": true,
@@ -5368,16 +5316,6 @@
     "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/113094"
   },
   {
-    "id": "edu-manga",
-    "nome": "Edu Manga",
-    "apelidos": ["edu manga"],
-    "nivel": "dificil",
-    "clubes": ["palmeiras","america","corinthians","shimizu-s-pulse","america","emelec","club-athletico-paranaense","real-valladolid","club-deportivo-universidad-catolica","club-deportivo-logrones","sport","figueirense","nautico"],
-    "dicas": ["Ponta brasileiro nascido em 1967.","É de São Paulo. Fez mais de 50 jogos pelo Real Valladolid. O nome começa com E."],
-    "verificado": true,
-    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/258952"
-  },
-  {
     "id": "diego-souza",
     "nome": "Diego Souza",
     "apelidos": ["diego souza"],
@@ -5481,7 +5419,7 @@
     "id": "fabien-barthez",
     "nome": "Fabien Barthez",
     "apelidos": ["fabien barthez"],
-    "nivel": "intermediario",
+    "nivel": "dificil",
     "clubes": ["toulouse","marseille","monaco","manchester-united","marseille","nantes"],
     "dicas": ["Goleiro nascido na França em 1971.","Fez mais de 200 jogos pelo Marselha. Disputou as Copas do Mundo de 1998, 2002 e 2006. O nome começa com F."],
     "verificado": true,
@@ -5561,7 +5499,7 @@
     "id": "martin-demichelis",
     "nome": "Martín Demichelis",
     "apelidos": ["martín demichelis"],
-    "nivel": "intermediario",
+    "nivel": "dificil",
     "clubes": ["river-plate","bayern","malaga","manchester-city","espanyol","malaga"],
     "dicas": ["Zagueiro nascido na Argentina em 1980.","Fez mais de 250 jogos e mais de 10 gols pelo Bayern de Munique. Disputou as Copas do Mundo de 2010 e 2014. O nome começa com M."],
     "verificado": true,
@@ -5978,16 +5916,6 @@
     "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/103561"
   },
   {
-    "id": "fabio-quagliarella",
-    "nome": "Fabio Quagliarella",
-    "apelidos": ["fabio quagliarella"],
-    "nivel": "dificil",
-    "clubes": ["torino","fiorentina","s-s-chieti-calcio","torino","ascoli-calcio-1898-fc","sampdoria","udinese","napoli","juventus","torino","sampdoria"],
-    "dicas": ["Centroavante nascido na Itália em 1983.","O clube em que mais jogou foi a Sampdoria: mais de 250 jogos e mais de 100 gols. Disputou a Copa do Mundo de 2010. O nome começa com F."],
-    "verificado": true,
-    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/22328"
-  },
-  {
     "id": "lincoln",
     "nome": "Lincoln",
     "apelidos": ["lincoln"],
@@ -6081,7 +6009,7 @@
     "id": "gustavo-nery",
     "nome": "Gustavo Nery",
     "apelidos": ["gustavo nery"],
-    "nivel": "intermediario",
+    "nivel": "dificil",
     "clubes": ["santos","coritiba","santos","guarani-futebol-clube","sao-paulo","werder-bremen","corinthians","zaragoza","corinthians","fluminense","internacional","esporte-clube-santo-andre","sao-bernardo-futebol-clube"],
     "dicas": ["Lateral brasileiro nascido em 1977.","Fez mais de 150 jogos e mais de 10 gols pelo São Paulo. Vestiu a camisa da seleção brasileira 9 vezes. O nome começa com G."],
     "verificado": true,
@@ -6156,16 +6084,6 @@
     "dicas": ["Centroavante nascido no Uruguai em 1990.","Disputou a Copa do Mundo de 2014. Fez mais de 100 jogos e mais de 30 gols pelo Palermo. O nome começa com A."],
     "verificado": true,
     "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/76608"
-  },
-  {
-    "id": "edu-marangon",
-    "nome": "Edu Marangon",
-    "apelidos": ["edu marangon"],
-    "nivel": "dificil",
-    "clubes": ["portuguesa","torino","nacional","porto","flamengo","santos","palmeiras","santos","yokohama-flugels","associacao-atletica-internacional-limeira","coritiba","bragantino"],
-    "dicas": ["Ponta brasileiro nascido em 1963.","Fez mais de 70 jogos e mais de 20 gols pelo Yokohama Flügels. Vestiu a camisa da seleção brasileira 9 vezes e marcou 1 gol. O nome começa com E."],
-    "verificado": true,
-    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/227491"
   },
   {
     "id": "andre-schurrle",
@@ -6783,7 +6701,7 @@
     "id": "shinji-kagawa",
     "nome": "Shinji Kagawa",
     "apelidos": ["shinji kagawa"],
-    "nivel": "intermediario",
+    "nivel": "dificil",
     "clubes": ["cerezo-osaka","dortmund","manchester-united","dortmund","besiktas","zaragoza","paok-thessaloniki","vv-st-truiden","cerezo-osaka"],
     "dicas": ["Meia nascido no Japão em 1989.","Fez mais de 250 jogos e mais de 60 gols pelo Cerezo Osaka. Vestiu a camisa da seleção japonesa 97 vezes e marcou 31 gols. O nome começa com S."],
     "verificado": true,
@@ -6858,16 +6776,6 @@
     "dicas": ["Ponta nascido no Estados Unidos em 1998.","Fez mais de 100 jogos e mais de 20 gols pelo Chelsea. Vestiu a camisa da seleção americana 90 vezes e marcou 33 gols. O nome começa com C."],
     "verificado": true,
     "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/315779"
-  },
-  {
-    "id": "paulo-cesar",
-    "nome": "Paulo César",
-    "apelidos": ["paulo césar","paulo cézar lima"],
-    "nivel": "dificil",
-    "clubes": ["botafogo","flamengo","marseille","fluminense","botafogo","gremio","vasco","california-surf","corinthians","as-aix-en-provence","gremio"],
-    "dicas": ["Meia brasileiro nascido em 1949.","Disputou as Copas do Mundo de 1970 e 1974. Vestiu a camisa da seleção brasileira 58 vezes e marcou 8 gols. O nome começa com P."],
-    "verificado": true,
-    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/145513"
   },
   {
     "id": "jonathas",
@@ -7303,7 +7211,7 @@
     "id": "djibril-cisse",
     "nome": "Djibril Cissé",
     "apelidos": ["djibril cissé"],
-    "nivel": "intermediario",
+    "nivel": "dificil",
     "clubes": ["auxerre","liverpool","marseille","sunderland","panathinaikos","lazio","queens-park-rangers","al-gharafa","kuban-krasnodar","sc-bastia","js-saint-pierroise","yverdon-sport-fc","pao-chicago"],
     "dicas": ["Centroavante nascido na França em 1981.","Fez mais de 150 jogos e mais de 90 gols pelo Auxerre. Vestiu a camisa da seleção francesa 41 vezes e marcou 9 gols. O nome começa com D."],
     "verificado": true,
@@ -7349,16 +7257,6 @@
     "dicas": ["Zagueiro nascido em Portugal em 1978.","Fez mais de 200 jogos e mais de 10 gols pelo Chelsea. Vestiu a camisa da seleção portuguesa 89 vezes e marcou 5 gols. O nome começa com R."],
     "verificado": true,
     "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/9828"
-  },
-  {
-    "id": "matuzalem",
-    "nome": "Matuzalém",
-    "apelidos": ["matuzalém"],
-    "nivel": "dificil",
-    "clubes": ["vitoria","ac-bellinzona","napoli","piacenza-calcio","brescia","shakhtar","zaragoza","lazio","genoa","bologna","hellas-verona","miami-fc-2006","guidonia-montecelio-1937-f-c"],
-    "dicas": ["Volante brasileiro nascido em 1980.","É de Natal. Fez mais de 100 jogos e mais de 30 gols pelo Shakhtar Donetsk. O nome começa com M."],
-    "verificado": true,
-    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/5974"
   },
   {
     "id": "luis-pereira",
@@ -7409,16 +7307,6 @@
     "dicas": ["Volante nascido no Japão em 1993.","Fez mais de 150 jogos e mais de 20 gols pelo Shonan Bellmare. Disputou a Copa do Mundo de 2022. O nome começa com W."],
     "verificado": true,
     "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/146310"
-  },
-  {
-    "id": "edu",
-    "nome": "Edu",
-    "apelidos": ["edu","jonas eduardo américo"],
-    "nivel": "dificil",
-    "clubes": ["santos","corinthians","internacional","new-york-cosmos","tigres","sao-cristovao-fr","nacional-futebol-clube-amazonas","clube-esportivo-dom-bosco"],
-    "dicas": ["Ponta brasileiro nascido em 1949.","Disputou as Copas do Mundo de 1970 e 1974. Vestiu a camisa da seleção brasileira 42 vezes e marcou 8 gols. O nome começa com E."],
-    "verificado": true,
-    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/145538"
   },
   {
     "id": "marko-arnautovic",
@@ -7611,16 +7499,6 @@
     "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/74249"
   },
   {
-    "id": "raul-meireles",
-    "nome": "Raúl Meireles",
-    "apelidos": ["raúl meireles","raul meireles"],
-    "nivel": "intermediario",
-    "clubes": ["cd-aves","boavista-fc","porto","liverpool","chelsea","fenerbahce"],
-    "dicas": ["Meio-campista nascido em Portugal em 1983.","Fez mais de 150 jogos e mais de 10 gols pelo Porto. Vestiu a camisa da seleção portuguesa 76 vezes e marcou 10 gols. O nome começa com R."],
-    "verificado": true,
-    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/13168"
-  },
-  {
     "id": "jurgen-klinsmann",
     "nome": "Jürgen Klinsmann",
     "apelidos": ["jürgen klinsmann"],
@@ -7731,16 +7609,6 @@
     "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/16159"
   },
   {
-    "id": "gareth-barry",
-    "nome": "Gareth Barry",
-    "apelidos": ["gareth barry"],
-    "nivel": "dificil",
-    "clubes": ["aston-villa","manchester-city","everton","west-bromwich-albion-football-club","hurstpierpoint-fc"],
-    "dicas": ["Volante nascido na Inglaterra em 1981.","Fez mais de 400 jogos e mais de 50 gols pelo Aston Villa. Disputou a Copa do Mundo de 2010. O nome começa com G."],
-    "verificado": true,
-    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/3291"
-  },
-  {
     "id": "liedson",
     "nome": "Liedson",
     "apelidos": ["liedson"],
@@ -7771,16 +7639,6 @@
     "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/7939"
   },
   {
-    "id": "paulo-ferreira",
-    "nome": "Paulo Ferreira",
-    "apelidos": ["paulo ferreira"],
-    "nivel": "dificil",
-    "clubes": ["gd-estoril-praia","vitoria-fc","porto","chelsea"],
-    "dicas": ["Lateral nascido em Portugal em 1979.","Fez mais de 200 jogos pelo Chelsea. É de Cascais. O nome começa com P."],
-    "verificado": true,
-    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/9832"
-  },
-  {
     "id": "ilsinho",
     "nome": "Ilsinho",
     "apelidos": ["ilsinho"],
@@ -7801,16 +7659,6 @@
     "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/68821"
   },
   {
-    "id": "andreas-brehme",
-    "nome": "Andreas Brehme",
-    "apelidos": ["andreas brehme"],
-    "nivel": "dificil",
-    "clubes": ["barmbek-u","1-fc-saarbrucken","kaiserslautern","bayern","inter","zaragoza","kaiserslautern"],
-    "dicas": ["Lateral nascido na Alemanha em 1960.","Marcou na final da Copa do Mundo de 1990. Fez mais de 300 jogos e mais de 50 gols pelo Kaiserslautern. O nome começa com A."],
-    "verificado": true,
-    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/16056"
-  },
-  {
     "id": "palhinha",
     "nome": "Palhinha",
     "apelidos": ["palhinha"],
@@ -7821,16 +7669,6 @@
     "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/310473"
   },
   {
-    "id": "medhi-benatia",
-    "nome": "Medhi Benatia",
-    "apelidos": ["medhi benatia"],
-    "nivel": "dificil",
-    "clubes": ["tours-fc","fc-lorient","clermont-foot-63","udinese","roma","bayern","juventus","lekhwiya-sports-club","karagumruk"],
-    "dicas": ["Zagueiro nascido na França em 1987, que defendeu a seleção de Marrocos.","Disputou a Copa do Mundo de 2018. Fez mais de 90 jogos pela Udinese. O nome começa com M."],
-    "verificado": true,
-    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/45124"
-  },
-  {
     "id": "lulinha",
     "nome": "Lulinha",
     "apelidos": ["lulinha","luiz marcelo morais dos reis"],
@@ -7839,16 +7677,6 @@
     "dicas": ["Ponta brasileiro nascido em 1990.","É de Mauá. O clube em que mais jogou foi o Madura United F.C.: mais de 100 jogos e mais de 30 gols. O nome começa com L."],
     "verificado": true,
     "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/52836"
-  },
-  {
-    "id": "rodrigo-possebon",
-    "nome": "Rodrigo Possebon",
-    "apelidos": ["rodrigo possebon","rodrigo pereira possebon"],
-    "nivel": "dificil",
-    "clubes": ["manchester-united","sc-braga","santos","criciuma","mirassol-futebol-clube","bahrain-riffa-club","urt-mg","ho-chi-minh-city-football-club"],
-    "dicas": ["Meio-campista brasileiro nascido em 1989.","É de Sapucaia do Sul. Rodou o profissionalismo de 2007 a 2017. O nome começa com R."],
-    "verificado": true,
-    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/73552"
   },
   {
     "id": "carlos-valderrama",
@@ -8576,16 +8404,6 @@
     "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/6031"
   },
   {
-    "id": "yoann-gourcuff",
-    "nome": "Yoann Gourcuff",
-    "apelidos": ["yoann gourcuff"],
-    "nivel": "dificil",
-    "clubes": ["rennais","milan","bordeaux","olympique-lyon","rennais","dijon-fco"],
-    "dicas": ["Meia nascido na França em 1986.","Disputou a Copa do Mundo de 2010. Fez mais de 100 jogos e mais de 10 gols pelo Rennes. O nome começa com Y."],
-    "verificado": true,
-    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/18912"
-  },
-  {
     "id": "esteban-cambiasso",
     "nome": "Esteban Cambiasso",
     "apelidos": ["esteban cambiasso"],
@@ -8839,7 +8657,7 @@
     "id": "thiago-galhardo",
     "nome": "Thiago Galhardo",
     "apelidos": ["thiago galhardo"],
-    "nivel": "facil",
+    "nivel": "intermediario",
     "clubes": ["bangu-atletico-clube","botafogo","comercial-futebol-clube-ribeirao-preto","america-futebol-clube-rio-grande-do-norte","clube-do-remo","boa-esporte","brasiliense-futebol-clube","madureira-esporte-clube","coritiba","ponte-preta","albirex-niigata","vasco","ceara","internacional","celta-de-vigo","fortaleza-esporte-clube","goias","santa-cruz","feira-futebol-clube"],
     "dicas": ["Centroavante brasileiro nascido em 1989.","Fez mais de 100 jogos e mais de 20 gols pelo Fortaleza. Marcou na final do Campeonato Gaúcho de 2021. O nome começa com T."],
     "verificado": true,
@@ -8859,7 +8677,7 @@
     "id": "artur",
     "nome": "Artur",
     "apelidos": ["artur"],
-    "nivel": "facil",
+    "nivel": "intermediario",
     "clubes": ["gremio-novorizontino","londrina","palmeiras","bahia","bragantino","palmeiras","fc-zenit-sao-petersburgo","botafogo","sao-paulo"],
     "dicas": ["Ponta brasileiro nascido em 1998.","Fez mais de 150 jogos e mais de 30 gols pelo Bragantino. É de Fortaleza. O nome começa com A."],
     "verificado": true,
@@ -8879,7 +8697,7 @@
     "id": "alan-kardec",
     "nome": "Alan Kardec",
     "apelidos": ["alan kardec"],
-    "nivel": "facil",
+    "nivel": "intermediario",
     "clubes": ["vasco","internacional","benfica","santos","benfica","palmeiras","sao-paulo","chongqing-liangjiang-athletic-football-club","shenzhen-football-club","clube-atletico-mineiro","club-athletico-paranaense","esporte-clube-juventude"],
     "dicas": ["Centroavante brasileiro nascido em 1989.","Marcou na final da Copa do Brasil de 2024. Fez mais de 100 jogos e mais de 50 gols pelo Chongqing Liangjiang. O nome começa com A."],
     "verificado": true,
@@ -8949,7 +8767,7 @@
     "id": "pedro-raul",
     "nome": "Pedro Raul",
     "apelidos": ["pedro raul","pedro raúl"],
-    "nivel": "facil",
+    "nivel": "intermediario",
     "clubes": ["esporte-clube-cruzeiro-porto-alegre","atletico-clube-goianiense","botafogo","kashiwa-reysol","futbol-club-juarez","goias","vasco","toluca","corinthians","ceara","corinthians"],
     "dicas": ["Centroavante brasileiro nascido em 1996.","O clube em que mais jogou foi o Corinthians: mais de 70 jogos. Marcou na final do Campeonato Cearense de 2025. O nome começa com P."],
     "verificado": true,
@@ -8959,7 +8777,7 @@
     "id": "marinho",
     "nome": "Marinho",
     "apelidos": ["marinho","mário sérgio santos costa"],
-    "nivel": "facil",
+    "nivel": "intermediario",
     "clubes": ["penedense","internacional","sociedade-esportiva-e-recreativa-caxias-do-sul","parana-clube","goias","ituano-futebol-clube","nautico","ceara","cruzeiro","vitoria","changchun-yatai-football-club","gremio","santos","flamengo","fortaleza-esporte-clube","vitoria"],
     "dicas": ["Ponta brasileiro nascido em 1990.","É de Penedo. Fez mais de 100 jogos e mais de 40 gols pelo Santos. O nome começa com M."],
     "verificado": true,
@@ -9029,7 +8847,7 @@
     "id": "andre-carrillo",
     "nome": "André Carrillo",
     "apelidos": ["andré carrillo"],
-    "nivel": "facil",
+    "nivel": "intermediario",
     "clubes": ["club-alianza-lima","sporting-cp","benfica","watford-fc","al-hilal","al-qadsiah","corinthians"],
     "dicas": ["Meio-campista nascido no Peru em 1991.","Fez mais de 150 jogos e mais de 20 gols pelo Al-Hilal. Disputou a Copa do Mundo de 2018. O nome começa com A."],
     "verificado": true,
@@ -9044,5 +8862,185 @@
     "dicas": ["Meia nascido na França em 2003.","O clube em que mais jogou foi o Olympique Lyon: mais de 150 jogos e mais de 20 gols. Disputou a Copa do Mundo de 2026. O nome começa com R."],
     "verificado": true,
     "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/607223"
+  },
+  {
+    "id": "marcos-leonardo",
+    "nome": "Marcos Leonardo",
+    "apelidos": ["marcos leonardo"],
+    "nivel": "facil",
+    "clubes": ["santos","benfica","al-hilal","ajax"],
+    "dicas": ["Centroavante brasileiro nascido em 2003.","O clube em que mais jogou foi o Santos: mais de 150 jogos e mais de 50 gols. É de Itapetinga. O nome começa com M."],
+    "verificado": true,
+    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/668267"
+  },
+  {
+    "id": "dejan-petkovic",
+    "nome": "Dejan Petkovic",
+    "apelidos": ["dejan petkovic","dejan petković"],
+    "nivel": "intermediario",
+    "clubes": ["fk-radnicki-nis","estrela-vermelha-de-belgrado","real-madrid","sevilla","real-madrid","santander","vitoria","venezia","flamengo","vasco","shanghai-shenhua","vasco","al-ittihad","fluminense","goias","santos","clube-atletico-mineiro","flamengo"],
+    "dicas": ["Meia nascido na Iugoslávia em 1972, que defendeu a seleção sérvia.","Fez mais de 150 jogos e mais de 40 gols pelo Flamengo. É de Majdanpek. O nome começa com D."],
+    "verificado": true,
+    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/54056"
+  },
+  {
+    "id": "jefferson-savarino",
+    "nome": "Jefferson Savarino",
+    "apelidos": ["jefferson savarino"],
+    "nivel": "facil",
+    "clubes": ["zulia-futbol-club","real-salt-lake","clube-atletico-mineiro","real-salt-lake","botafogo","fluminense"],
+    "dicas": ["Ponta nascido na Venezuela em 1996.","É de Maracaibo. O clube em que mais jogou foi o Real Salt Lake: mais de 100 jogos e mais de 40 gols. O nome começa com J."],
+    "verificado": true,
+    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/309193"
+  },
+  {
+    "id": "tche-tche",
+    "nome": "Tchê Tchê",
+    "apelidos": ["tchê tchê"],
+    "nivel": "intermediario",
+    "clubes": ["audax","guaratingueta-futebol-ltda","ponte-preta","boa-esporte","palmeiras","dynamo-kyiv","sao-paulo","clube-atletico-mineiro","botafogo","vasco"],
+    "dicas": ["Meio-campista brasileiro nascido em 1992.","Fez mais de 150 jogos pelo Botafogo. Foi jogar fora do país aos 26 anos. O nome começa com T."],
+    "verificado": true,
+    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/364261"
+  },
+  {
+    "id": "yago-pikachu",
+    "nome": "Yago Pikachu",
+    "apelidos": ["yago pikachu"],
+    "nivel": "intermediario",
+    "clubes": ["paysandu","vasco","fortaleza-esporte-clube","shimizu-s-pulse","fortaleza-esporte-clube","clube-do-remo"],
+    "dicas": ["Ponta brasileiro nascido em 1992.","Fez mais de 250 jogos e mais de 60 gols pelo Fortaleza. É de Belém. O nome começa com Y."],
+    "verificado": true,
+    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/265660"
+  },
+  {
+    "id": "santos",
+    "nome": "Santos",
+    "apelidos": ["santos","aderbar dos santos neto"],
+    "nivel": "facil",
+    "clubes": ["club-athletico-paranaense","flamengo","fortaleza-esporte-clube","club-athletico-paranaense"],
+    "dicas": ["Goleiro brasileiro nascido em 1990.","Fez mais de 300 jogos pelo Athletico-PR. É de Campina Grande. O nome começa com S."],
+    "verificado": true,
+    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/140811"
+  },
+  {
+    "id": "marcelo-martins",
+    "nome": "Marcelo Moreno",
+    "apelidos": ["marcelo martins","marcelo moreno"],
+    "nivel": "intermediario",
+    "clubes": ["vitoria","cruzeiro","shakhtar","werder-bremen","wigan-athletic-football-club","shakhtar","gremio","flamengo","cruzeiro","changchun-yatai-football-club","wuhan-football-club","cangzhou-mighty-lions-football-club","cruzeiro","cerro-porteno","club-social-y-deportivo-independiente-jose-teran","cruzeiro","club-deportivo-oriente-petrolero"],
+    "dicas": ["Centroavante nascido na Bolívia em 1987.","É de Santa Cruz de la Sierra. Fez mais de 100 jogos e mais de 40 gols pelo Cruzeiro. O nome começa com M."],
+    "verificado": true,
+    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/54162"
+  },
+  {
+    "id": "willian-bigode",
+    "nome": "Willian Bigode",
+    "apelidos": ["willian bigode","willian gomes de siqueira"],
+    "nivel": "intermediario",
+    "clubes": ["guarani-futebol-clube","club-athletico-paranaense","vila-nova","figueirense","coimbra-esporte-clube","corinthians","metalist-kharkiv","cruzeiro","palmeiras","fluminense","club-athletico-paranaense","santos","america-futebol-clube-belo-horizonte"],
+    "dicas": ["Atacante brasileiro nascido em 1986.","Fez mais de 200 jogos e mais de 60 gols pelo Palmeiras. É de Três Fronteiras. O nome começa com W."],
+    "verificado": true,
+    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/55338"
+  },
+  {
+    "id": "rafael-borre",
+    "nome": "Rafael Borré",
+    "apelidos": ["rafael borré"],
+    "nivel": "intermediario",
+    "clubes": ["deportivo-cali","villarreal","river-plate","eintracht-frankfurt","werder-bremen","internacional","river-plate"],
+    "dicas": ["Centroavante nascido na Colômbia em 1995.","Marcou na final da Libertadores de 2019. O clube em que mais jogou foi o River Plate: mais de 150 jogos e mais de 50 gols. O nome começa com R."],
+    "verificado": true,
+    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/323831"
+  },
+  {
+    "id": "kaio-cesar",
+    "nome": "Kaio César",
+    "apelidos": ["kaio césar","kaio césar andrade lima"],
+    "nivel": "facil",
+    "clubes": ["coritiba","vit-guimaraes","al-hilal","corinthians"],
+    "dicas": ["Ponta brasileiro nascido em 2004.","É de Maceió. Foi jogar fora do país aos 20 anos. O nome começa com K."],
+    "verificado": true,
+    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/766258"
+  },
+  {
+    "id": "lyanco",
+    "nome": "Lyanco",
+    "apelidos": ["lyanco","lyanco vojnovic"],
+    "nivel": "intermediario",
+    "clubes": ["sao-paulo","torino","bologna","torino","southampton","al-gharafa","clube-atletico-mineiro"],
+    "dicas": ["Zagueiro brasileiro nascido em 1997.","É de Vitória. O clube em que mais jogou foi o Atlético-MG: mais de 90 jogos. O nome começa com L."],
+    "verificado": true,
+    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/379807"
+  },
+  {
+    "id": "gabriel-menino",
+    "nome": "Gabriel Menino",
+    "apelidos": ["gabriel menino"],
+    "nivel": "facil",
+    "clubes": ["palmeiras","clube-atletico-mineiro","santos"],
+    "dicas": ["Lateral brasileiro nascido em 2000.","Marcou na final da Copa do Brasil de 2020. Fez mais de 200 jogos e mais de 10 gols pelo Palmeiras. O nome começa com G."],
+    "verificado": true,
+    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/608216"
+  },
+  {
+    "id": "bento",
+    "nome": "Bento",
+    "apelidos": ["bento"],
+    "nivel": "facil",
+    "clubes": ["club-athletico-paranaense","al-nassr"],
+    "dicas": ["Goleiro brasileiro nascido em 1999.","O clube em que mais jogou foi o Athletico-PR: mais de 150 jogos. É de Curitiba. O nome começa com B."],
+    "verificado": true,
+    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/691906"
+  },
+  {
+    "id": "cristian-pavon",
+    "nome": "Cristian Pavón",
+    "apelidos": ["cristian pavón"],
+    "nivel": "intermediario",
+    "clubes": ["talleres","colon","boca-juniors","la-galaxy","boca-juniors","clube-atletico-mineiro","gremio"],
+    "dicas": ["Ponta nascido na Argentina em 1996.","Fez mais de 150 jogos e mais de 30 gols pelo Boca Juniors. Disputou a Copa do Mundo de 2018. O nome começa com C."],
+    "verificado": true,
+    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/373170"
+  },
+  {
+    "id": "joaquin-piquerez",
+    "nome": "Joaquín Piquerez",
+    "apelidos": ["joaquín piquerez"],
+    "nivel": "intermediario",
+    "clubes": ["defensor-sporting-club","club-atletico-river-plate-montevideo","penarol","palmeiras"],
+    "dicas": ["Lateral nascido no Uruguai em 1998.","O clube em que mais jogou foi o Palmeiras: mais de 250 jogos e mais de 10 gols. Vestiu a camisa da seleção uruguaia 22 vezes. O nome começa com J."],
+    "verificado": true,
+    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/496268"
+  },
+  {
+    "id": "robert-renan",
+    "nome": "Robert Renan",
+    "apelidos": ["robert renan"],
+    "nivel": "intermediario",
+    "clubes": ["corinthians","fc-zenit-sao-petersburgo","internacional","al-shabab","vasco"],
+    "dicas": ["Zagueiro brasileiro nascido em 2003.","É de Brasília. O clube em que mais jogou foi o Vasco da Gama: mais de 70 jogos. O nome começa com R."],
+    "verificado": true,
+    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/958598"
+  },
+  {
+    "id": "brenner",
+    "nome": "Brenner",
+    "apelidos": ["brenner"],
+    "nivel": "intermediario",
+    "clubes": ["sao-paulo","fluminense","sao-paulo","fc-cincinnati","udinese","fc-cincinnati","vasco"],
+    "dicas": ["Centroavante brasileiro nascido em 2000.","É de Cuiabá. Fez mais de 80 jogos e mais de 30 gols pelo FC Cincinnati. O nome começa com B."],
+    "verificado": true,
+    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/412366"
+  },
+  {
+    "id": "matheuzinho",
+    "nome": "Matheuzinho",
+    "apelidos": ["matheuzinho","matheus frança silva"],
+    "nivel": "facil",
+    "clubes": ["londrina","flamengo","corinthians"],
+    "dicas": ["Lateral brasileiro nascido em 2000.","Fez mais de 150 jogos pelo Corinthians. Vestiu a camisa da seleção brasileira 3 vezes. O nome começa com M."],
+    "verificado": true,
+    "fonte": "https://www.transfermarkt.com.br/-/transfers/spieler/594226"
   }
 ]

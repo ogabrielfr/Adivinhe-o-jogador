@@ -242,6 +242,12 @@ export const NOME_CURTO = {
   'clube-atletico-penapolense': 'Penapolense',
   'esporte-clube-cruzeiro-porto-alegre': 'Cruzeiro-RS',
   'shenzhen-football-club': 'Shenzhen',
+  // a reposição da rodada às cegas (30/11): o Independiente José Terán é o Independiente
+  // del Valle, e o River de Montevidéu segue o par do de Assunção
+  'club-social-y-deportivo-independiente-jose-teran': 'Indep. del Valle',
+  'club-deportivo-oriente-petrolero': 'Oriente Petrolero',
+  'coimbra-esporte-clube': 'Coimbra-MG',
+  'club-atletico-river-plate-montevideo': 'River Plate (URU)',
   // os clubes que entraram com os 90 de 28/09
   'associacao-desportiva-ferroviaria-vale-do-rio-doce': 'Desportiva',
   'sociedade-esportiva-e-recreativa-caxias-do-sul': 'Caxias',

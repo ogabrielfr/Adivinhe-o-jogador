@@ -20,4 +20,7 @@ export const NOME_FIXO = {
   // a camisa diz "Gabriel", e a biblioteca já tem o Gabriel goleiro; aqui ele é o Gabriel
   // Magalhães, e "Gabriel" sozinho fica fora dos palpites dele para não acertar pelo outro
   'gabriel-magalhaes': 'Gabriel Magalhães',
+  // o boliviano do Cruzeiro: o Transfermarkt dá o sobrenome de registro, Martins, e o
+  // torcedor brasileiro o conhece por Marcelo Moreno; os dois valem como palpite
+  'marcelo-martins': 'Marcelo Moreno',
 }

@@ -26,10 +26,11 @@
  *
  * Quanto acerta, em validação cruzada de dez partes (cada décimo das
  * marcações fora do ajuste, e o nível em que ela poria cada um, sem cota):
- * 427 das 698 marcações de quem está no jogo (61%), com 6 erros de dois
- * níveis, e 125 das 200 charadas da rodada às cegas (62,5%). Em 84,6% dos
- * pares que o cliente pôs em níveis diferentes, ela põe o mais fácil na
- * frente. Sem o número de escudos: 60,2%, 10 erros de dois níveis, 83,9%.
+ * 439 das 729 marcações de quem está no jogo (60%), com 7 erros de dois
+ * níveis, e 150 das 252 charadas das duas rodadas às cegas (59,5%). Em 83,9%
+ * dos pares que o cliente pôs em níveis diferentes, ela põe o mais fácil na
+ * frente. Sem o número de escudos: 59,1%, 9 erros de dois níveis, 60,3% das
+ * charadas e 83,4% dos pares.
  *
  * Até a quarta rodada a medida era outra — tirar uma marcação e ver onde o
  * jogador caía com a cota de um terço (63% de 554). Com a quinta sobram 28

@@ -577,6 +577,7 @@ biblioteca inteira, inclusive quem entrar depois, sem ninguém marcar de novo.
 | 3 | novembro de 2026 | 269 | 180 dos que entraram na ampliação para 900 (60 por nível), 58 nascidos antes de 1965, 30 da base e 1 que ele buscou |
 | 4 | novembro de 2026 | 264 | os 209 que a régua mudou de nível ao aplicar a terceira e os 55 que entraram da reserva |
 | 5 | 27/11/2026 | 205 | **às cegas**: 137 do intermediário, 38 do fácil e 30 do difícil, marcados pela charada, sem ver o nome |
+| 6 | 30/11/2026 | 70 | às cegas: os 37 que só fechavam o terço (27 no intermediário, 10 no fácil) e os 33 mais obscuros do difícil, para trocar por gente da reserva |
 
 A segunda só foi aplicada junto com a terceira. Na terceira o cliente
 discordou de dois terços do que o jogo mostrava: dos 269 que ele marcou, 89
@@ -596,8 +597,17 @@ foram para o difícil, 7 para o fácil e 2 saíram; do fácil, 26 ficaram, 10
 subiram para o intermediário e 2 para o difícil; do difícil, 22 ficaram, 5
 foram para o intermediário e 3 saíram. Ele abriu as duas dicas em 55 dos 57
 difíceis e em 79 dos 110 intermediários; das 33 charadas que ele deu como
-fáceis, 11 saíram sem dica nenhuma. Hoje 698 dos 900 estão no nível que ele
-marcou; os outros 202, a régua põe (2 deles com o nível fixado à mão).
+fáceis, 11 saíram sem dica nenhuma. Depois dela, 698 dos 900 estavam no nível
+que ele marcou.
+
+**A sexta, também às cegas, foi atrás de quem estava num nível só pela cota**
+— os 27 que a régua punha no difícil e subiram para o intermediário fechar
+300, e os 10 que ela punha no intermediário e estavam no fácil — e dos 33 mais
+obscuros do difícil, para o cliente escolher quem trocar por gente da reserva
+(que a régua põe quase toda no intermediário). Dos 27, 9 ficaram no
+intermediário, 15 foram para o difícil e 3 saíram; dos 10, 3 ficaram no fácil e
+7 subiram; dos 33, 18 ficaram e 15 saíram. Hoje 729 dos 900 estão no nível que
+ele marcou; os outros 171, a régua põe (2 deles com o nível fixado à mão).
 
 **Quem o cliente marca para tirar sai do jogo** e vai para `foraDaBiblioteca`,
 com o id do Transfermarkt, para continuar no ajuste: são eles que ensinam à
@@ -618,7 +628,16 @@ Gabriel, José Antonio Reyes e Yassine Bounou —, e entraram os seguintes da re
 24/11: Léo Jardim, Fabrício Bruno, Malcom, André Carrillo e Rayan Cherki. O
 Bolasie, o quinto da lista, ficou para depois: três clubes do começo da
 carreira (Hillingdon Borough, Floriana, Rushden & Diamonds) não estão no
-catálogo.
+catálogo. Na sexta foram 18 — 15 dos mais obscuros do difícil (Paulo César,
+Edu, Edu Manga, Edu Marangon, Matuzalém, Uéslei, Benatia, Gourcuff,
+Cheryshev, Brehme, Quagliarella, Gareth Barry, Paulo Ferreira, Rodrigo
+Possebon e o Marcelo zagueiro) e 3 do intermediário (Andreas Christensen,
+Raúl Meireles, Rodrigo Ely) —, e entraram 18 da mesma reserva, de Marcos
+Leonardo e Petković a Brenner. Ficaram para depois Tiquinho Soares, Walter e
+Michael, com clubes do começo da carreira fora do catálogo, e o Rafael
+goleiro (Cruzeiro, Atlético-MG, São Paulo), homônimo do Rafael lateral que já
+está no jogo. O Marcelo Moreno entrou com o nome que o torcedor conhece
+(`nomes-fixos.mjs`); o Transfermarkt o registra como Marcelo Martins.
 
 Os dados são dez, do Transfermarkt, do Wikidata, da Wikipédia e do próprio
 mural, e o peso de cada um sai das marcações (negativo deixa mais fácil; os
@@ -626,16 +645,16 @@ dados são padronizados, então os pesos se comparam):
 
 | Dado | Peso |
 | --- | --- |
-| procura na Wikipédia em português (mediana mensal de doze meses) | −1,21 |
-| jogos pelos clubes do Brasil | −0,82 |
-| quão recente é a carreira (último ano com jogo) | −0,53 |
-| idiomas em que a Wikipédia tem artigo sobre ele | −0,33 |
-| jogos pela seleção principal de qualquer país | −0,20 |
-| nasceu no Brasil | −0,14 |
+| procura na Wikipédia em português (mediana mensal de doze meses) | −1,25 |
+| jogos pelos clubes do Brasil | −0,81 |
+| quão recente é a carreira (último ano com jogo) | −0,54 |
+| idiomas em que a Wikipédia tem artigo sobre ele | −0,31 |
+| jogos pela seleção principal de qualquer país | −0,19 |
+| nasceu no Brasil | −0,11 |
 | Copas do Mundo em que entrou em campo | −0,10 |
 | jogos pela seleção brasileira | −0,08 |
-| jogos nas cinco ligas grandes da Europa | +0,09 |
-| **quantos escudos o mural mostra** | **+0,23** |
+| jogos nas cinco ligas grandes da Europa | +0,08 |
+| **quantos escudos o mural mostra** | **+0,21** |
 
 O número de escudos entrou com a rodada às cegas: é o único dado que mede a
 charada, e não a fama — para o mesmo jogador, carreira de muitos clubes é mais
@@ -658,11 +677,12 @@ não liga ao jogador vai em `ARTIGO_SEM_LIGACAO`, em `scripts/regua.mjs`.
 O modelo é ordinal (fácil < intermediário < difícil < tirar), com freio contra
 amostra pequena. **Quanto acerta**, em validação cruzada de dez partes — cada
 décimo das marcações fica fora do ajuste e a régua diz o nível em que poria
-cada um, sem cota: 427 das 698 marcações de quem está no jogo (61%), com 6
-erros de dois níveis; nas 200 charadas às cegas que ficaram no jogo, 125
-(62,5%). Em 84,6% dos pares de jogadores que o cliente pôs em níveis
-diferentes, ela põe o mais fácil na frente. Sem o número de escudos: 60,2%,
-10 erros de dois níveis e 83,9% dos pares.
+cada um, sem cota: 439 das 729 marcações de quem está no jogo (60%), com 7
+erros de dois níveis; nas 252 charadas das duas rodadas às cegas que ficaram
+no jogo, 150 (59,5%). Em 83,9% dos pares de jogadores que o cliente pôs em
+níveis diferentes, ela põe o mais fácil na frente. Sem o número de escudos:
+59,1%, 9 erros de dois níveis, 60,3% das charadas e 83,4% dos pares — ele
+ajuda no geral e empata nas charadas.
 
 A medida mudou na quinta rodada. Até a quarta, a régua tirava uma marcação e
 via em que nível o jogador caía **com a cota de um terço**: deu 63% de 554. Com
@@ -704,7 +724,15 @@ quais só 10 estão lá para fechar o terço (eram 39). O intermediário tem 272
 marcados e 27 que a régua punha no difícil e sobem para o terço fechar —
 estrangeiros de carreira europeia, como van Bommel, Mario Gómez, Ramsey,
 Fellaini, Makélélé, Kluivert e Materazzi. Pela régua sem cota, a biblioteca
-tem 220 fáceis, 356 intermediários, 317 difíceis e 7 que ela tiraria.
+tinha 220 fáceis, 356 intermediários, 317 difíceis e 7 que ela tiraria.
+
+**A sexta rodada resolveu o resto.** O cliente marcou às cegas quem só estava
+num nível pela cota e trocou 18 obscuros por gente da reserva. Hoje o fácil
+tem 163 marcados por ele e 137 pela régua, dos quais só 3 completam o terço
+(Marcos Leonardo, Savarino e Gabriel Menino, que ela poria no intermediário);
+o intermediário (288 dele) e o difícil (278 dele) não têm ninguém fora do
+nível natural. Sem cota, a biblioteca tem 223 fáceis, 372 intermediários, 297
+difíceis e 8 que ela tiraria.
 
 O cliente quer **o mesmo número de jogadores por nível**. A régua ordena e corta
 onde cada nível fecha com um terço. Vencem o cálculo, nesta ordem:
