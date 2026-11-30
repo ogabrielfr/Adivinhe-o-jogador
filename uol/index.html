@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acerte o jogador pela carreira</title>
+    <meta name="description" content="Versão no padrão de jogos UOL, para comparar com a versão atual." />
+    <!-- prévia de comparação: não indexar ao lado da versão principal -->
+    <meta name="robots" content="noindex" />
+    <!--
+      Só na prévia: no iframe UOL o host já injeta a UOLtext. Esta é a folha
+      oficial que os jogos UOL usam em desenvolvimento.
+    -->
+    <link rel="stylesheet" href="https://jsuol.com.br/c/games/font.css?v=1.0.13" />
+  </head>
+  <body>
+    <!-- no host UOL o #app é injetado; aqui, a prévia monta no mesmo ponto -->
+    <div id="app"></div>
+    <script type="module" src="../src/uol/main.tsx"></script>
+  </body>
+</html>

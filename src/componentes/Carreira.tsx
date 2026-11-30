@@ -7,6 +7,10 @@ interface Props {
   acabou?: boolean
   /** anima a entrada dos escudos quando a partida termina */
   animar?: boolean
+  /** a versão UOL usa a fonte e a escala dela no nome do clube */
+  classeDoNome?: string
+  /** e o fundo do escudo com cantos de 4px */
+  quadroDoEscudo?: string
 }
 
 /**
@@ -29,7 +33,9 @@ function largura(quantos: number): string {
  * 360 pixels, cada um tem 52 de largura, e "Corinthians" partia no meio da
  * palavra.
  */
-export function Carreira({ clubes, acabou = false, animar = false }: Props) {
+const NOME_DO_CLUBE = 't-rotulo -mx-1.5 mt-2 block text-center text-[11px] leading-tight text-cal-500 break-words sm:-mx-2.5 sm:text-xs'
+
+export function Carreira({ clubes, acabou = false, animar = false, classeDoNome = NOME_DO_CLUBE, quadroDoEscudo }: Props) {
   return (
     <div>
       <ul
@@ -42,8 +48,8 @@ export function Carreira({ clubes, acabou = false, animar = false }: Props) {
             className={`${largura(clubes.length)} ${animar ? 'assentar' : ''}`}
             style={animar ? { animationDelay: `${i * 70}ms` } : undefined}
           >
-            <Escudo id={id} className="aspect-square w-full" />
-            <span className="t-rotulo -mx-1.5 mt-2 block text-center text-[11px] leading-tight text-cal-500 break-words sm:-mx-2.5 sm:text-xs">
+            <Escudo id={id} className="aspect-square w-full" quadro={quadroDoEscudo} />
+            <span className={classeDoNome}>
               {CLUBE_POR_ID.get(id)?.nome ?? id}
             </span>
           </li>

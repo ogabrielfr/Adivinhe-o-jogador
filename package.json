@@ -4,7 +4,7 @@
   "description": "Jogo diario: adivinhe o jogador pelos escudos dos clubes da carreira",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && vite build --config vite.config.uol.ts",
     "preview": "vite preview",
     "validar-dados": "node scripts/validar-dados.mjs",
     "teste-visual": "node scripts/teste-visual.mjs",
@@ -24,7 +24,8 @@
     "previa": "node scripts/previa.mjs",
     "regua": "node scripts/regua.mjs",
     "atualizar": "node scripts/atualizar-base.mjs",
-    "planilha": "python3 scripts/planilha-revisao.py"
+    "planilha": "python3 scripts/planilha-revisao.py",
+    "dev:uol": "vite --config vite.config.uol.ts"
   },
   "repository": {
     "type": "git",

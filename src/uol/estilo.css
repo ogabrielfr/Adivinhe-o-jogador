@@ -1,0 +1,172 @@
+/*
+ * A versão no padrão de jogos UOL (`/uol/`). O tema é o do jogo — o verde da
+ * relva e o branco da cal, exceção a aprovar com o UOL —, e o resto segue o
+ * design system: fonte UOLtext, quadro de até 600px com borda cinza de 1px e
+ * cantos de 4px, sem sombra, recuo de 15px, botões com cantos de 8px.
+ *
+ * A fonte não é importada aqui: no iframe UOL o host já injeta a UOLtext, e na
+ * prévia do GitHub ela vem da folha oficial, em uol/index.html.
+ */
+@import 'tailwindcss';
+
+/* as classes estão nos componentes de src/, compartilhados com a versão do GitHub */
+@source "..";
+
+@theme {
+  --color-relva-900: #0c1711;
+  --color-relva-850: #0f1c16;
+  --color-relva-800: #12201a;
+  --color-relva-700: #1b2e25;
+  --color-relva-600: #274034;
+
+  --color-cal: #f2f0e9;
+  --color-cal-500: #8fa096;
+  --color-cal-700: #738b7d;
+
+  --color-acerto: #5bd08a;
+  --color-erro: #e5584a;
+  --color-dica: #e8c547;
+
+  --font-sans: UOLtext, Arial, sans-serif;
+  --font-display: UOLtext, Arial, sans-serif;
+  --font-nota: UOLtext, Arial, sans-serif;
+}
+
+/* --- reset do padrão UOL: documento transparente, sem margem, fonte herdada --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: transparent;
+  color: #202020;
+  font-family: UOLtext, Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* --- o quadro do jogo: até 600px, centralizado, borda neutra, sem sombra --- */
+.quadro {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+  background: var(--color-relva-900);
+  color: var(--color-cal);
+  overflow: hidden;
+  color-scheme: dark;
+}
+
+/* --- foco visível em tudo que recebe teclado, contorno que não mexe na geometria --- */
+.quadro :where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-cal);
+  outline-offset: 2px;
+}
+
+/* o título que recebe foco ao trocar de tela não precisa de contorno de controle */
+.quadro :where(h1, h2)[tabindex='-1']:focus {
+  outline: none;
+}
+
+/* --- botões do padrão: cantos de 8px, borda de 1px, 150ms de transição de cor --- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 11px 16px;
+  border: 1px solid var(--color-cal);
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+
+.botao-primario {
+  background: var(--color-cal);
+  color: var(--color-relva-900);
+}
+
+.botao-secundario {
+  background: transparent;
+  color: var(--color-cal);
+  border-color: var(--color-cal-500);
+}
+
+@media (hover: hover) {
+  .botao-primario:hover:not(:disabled) {
+    background: #e8e8e8;
+  }
+  .botao-secundario:hover:not(:disabled) {
+    background: var(--color-relva-850);
+    border-color: var(--color-cal);
+  }
+}
+
+.botao-primario:active:not(:disabled) {
+  background: #e8e8e8;
+}
+
+.botao-secundario:active:not(:disabled) {
+  background: var(--color-relva-850);
+}
+
+.botao:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* --- os dois movimentos do jogo, os mesmos da versão do GitHub --- */
+@keyframes assentar {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.assentar {
+  animation: assentar 0.42s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@keyframes tremer {
+  10%, 90% { transform: translateX(-2px); }
+  30%, 70% { transform: translateX(4px); }
+  50% { transform: translateX(-4px); }
+}
+
+.tremer {
+  animation: tremer 0.4s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

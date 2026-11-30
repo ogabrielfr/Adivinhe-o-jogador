@@ -18,7 +18,8 @@ npm run dev
 | Comando | O que faz |
 | --- | --- |
 | `npm run dev` | sobe o servidor de desenvolvimento |
-| `npm run build` | verifica os tipos e gera `dist/` |
+| `npm run dev:uol` | sobe a versão no padrão de jogos UOL (`/uol/`) |
+| `npm run build` | verifica os tipos e gera `dist/`, com a versão UOL em `dist/uol/` |
 | `npm run validar-dados` | confere a integridade da biblioteca de jogadores |
 | `npm run catalogo` | regenera o catálogo e `src/dados/clubes.ts`, baixando só o escudo que falta (`-- --baixar-de-novo` baixa todos) |
 | `npm run atualizar` | a atualização de fevereiro e setembro: carreira, escudo, dica, nível e agenda de uma vez, com relatório |
@@ -1039,6 +1040,61 @@ com licença livre, 1239 de upload local da Wikipédia marcado "Conteúdo
 restrito" e 1801 do Transfermarkt, sem licença. O campo `licenca` de
 `scripts/clubes-externos.json` registra qual é qual. A camada de imagem está
 isolada num único componente, então trocar a origem não encosta no resto do jogo.
+
+## A versão no padrão de jogos UOL (`/uol/`)
+
+O jogo vai para o site do cliente, o UOL, e o UOL tem um design system para
+jogos (perfil "jogos editoriais"). Para o cliente comparar em tempo real, a
+versão no padrão fica publicada ao lado da atual, em
+<https://ogabrielfr.github.io/Adivinhe-o-jogador/uol/>, com o mesmo jogo do
+dia. As duas gravam o progresso em chaves diferentes no aparelho, então jogar
+numa não marca a outra.
+
+**O jogo é um só.** Estado, jogadores do dia, chutes, dicas e desistência
+saíram de `App.tsx` para `src/logica/useJogo.ts`, que as duas versões usam; a
+versão do GitHub ficou idêntica, pixel a pixel, nas capturas de antes e
+depois. O que é só da versão UOL está em `src/uol/` e em `uol/index.html`, e
+o build dela (`vite.config.uol.ts`) roda junto no `npm run build`.
+
+O que segue o padrão:
+
+- **fonte UOLtext** — no iframe o host injeta; a prévia carrega a folha oficial
+  dos jogos UOL (`jsuol.com.br/c/games/font.css`), e a fonte foi conferida
+  carregada no navegador, não só declarada;
+- **quadro de até 600px**, centralizado, borda cinza de 1px, cantos de 4px,
+  sem sombra, recuo de 15px; documento transparente, sem margem;
+- **escala de texto do padrão** (título 40/56, subtítulo 20/30, corpo 16/24,
+  pequeno 14/24, rótulo 12/18) e nenhum texto em `vw`; o nome do clube
+  embaixo do escudo passou de 11 para 12px;
+- **botões** com cantos de 8px, borda de 1px, área de toque de 44px,
+  desabilitado com opacidade 0,6, hover só em aparelho com mouse;
+- **campo de chute com rótulo visível** ("Seu chute");
+- **foco no título da tela** a cada troca de tela, e no nome revelado quando
+  a partida acaba — nunca no campo, que abriria o teclado do celular e
+  rolaria a página do UOL; na primeira tela, nada recebe foco;
+- **compartilhar só pelas redes do padrão** (WhatsApp, Facebook, X), em
+  janela aberta no clique, com o endereço público e as UTMs dos jogos UOL
+  (`utm_source={rede}-network`, `utm_medium=compartilhar_conteudo`,
+  `utm_campaign=organica`, `utm_content=geral`); janela bloqueada mostra aviso;
+- **contrato do iframe**: monta em `#app`; `syncHeight(null, true)` no primeiro
+  mount e um único observador de tamanho na raiz depois; a virada do dia troca
+  os jogadores por dentro, sem recarregar o iframe; estado em
+  `UOLGames-acerte-o-jogador`; `window.isReset` ou `?reset` apagam o estado e
+  suspendem a gravação; arquivos com o nome fixo que o carregador espera,
+  `assets/index.js` e `assets/index.css`.
+
+**Exceções, a aprovar com o UOL:** o tema continua o verde da relva e o branco
+da cal, escolha do cliente (o padrão aceita tema próprio com aprovação); o
+espaço entre os escudos segue em 12px, não nos 5px das células do padrão,
+porque o nome do clube embaixo precisa da largura; e os botões das redes
+levam o nome, não o ícone, até virem os ícones aprovados do kit do UOL.
+
+**Depende do host, e não foi testado aqui:** a liberação e o ajuste de altura
+dentro do iframe de verdade; `GAME_DATA` com os dados (hoje a base ainda vem no
+JavaScript), o endereço público para o compartilhamento (`urlPublica`) e a
+pasta dos escudos na commons (`baseEscudos`); as métricas, que esperam a matriz
+de eventos homologada do time técnico do UOL. O botão provisório "Refazer jogo
+com novos jogadores" existe nas duas versões e sai antes da publicação no UOL.
 
 ## Publicação
 

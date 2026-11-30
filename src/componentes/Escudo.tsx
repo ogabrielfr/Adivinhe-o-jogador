@@ -1,7 +1,16 @@
 import { useMemo, useState } from 'react'
 import { CLUBE_POR_ID } from '../dados/clubes'
 
-const BASE = import.meta.env.BASE_URL
+/**
+ * Onde ficam os arquivos dos escudos. Na versão do GitHub, na pasta `escudos/`
+ * do próprio site. A versão no padrão UOL (`/uol/`) é publicada à parte e
+ * aponta para a mesma pasta (`VITE_BASE_ESCUDOS`, em vite.config.uol.ts); no
+ * UOL, o endereço da pasta na commons vem do host.
+ */
+const BASE_ESCUDOS: string =
+  (typeof window !== 'undefined' && (window as Window & { GAME_DATA?: { baseEscudos?: string } }).GAME_DATA?.baseEscudos) ||
+  import.meta.env.VITE_BASE_ESCUDOS ||
+  `${import.meta.env.BASE_URL}escudos/`
 
 /** Iniciais do clube para o brasão de reserva: "Shanghai Port" -> "SP". */
 function iniciais(nome: string): string {
@@ -48,15 +57,20 @@ function BrasaoReserva({ id }: { id: string }) {
   )
 }
 
+const QUADRO_DO_ESCUDO = 'rounded-xl bg-[#EDEBE4] shadow-[inset_0_0_0_1px_rgba(12,23,17,0.12)]'
+
 export function Escudo({
   id,
   className = '',
   adiar = false,
+  quadro = QUADRO_DO_ESCUDO,
 }: {
   id: string
   className?: string
   /** escudos decorativos só carregam quando entram em cena */
   adiar?: boolean
+  /** o fundo do escudo; a versão UOL usa cantos de 4px e borda em vez de sombra */
+  quadro?: string
 }) {
   const arquivo = CLUBE_POR_ID.get(id)?.escudo
 
@@ -81,12 +95,12 @@ export function Escudo({
 
   return (
     <span
-      className={`grid place-items-center rounded-xl bg-[#EDEBE4] shadow-[inset_0_0_0_1px_rgba(12,23,17,0.12)] ${className}`}
+      className={`grid place-items-center ${quadro} ${className}`}
     >
       {arquivo && !desistiu ? (
         <img
           key={tentativa}
-          src={tentativa ? `${BASE}escudos/${arquivo}?r=${tentativa}` : `${BASE}escudos/${arquivo}`}
+          src={tentativa ? `${BASE_ESCUDOS}${arquivo}?r=${tentativa}` : `${BASE_ESCUDOS}${arquivo}`}
           alt=""
           loading={adiar ? 'lazy' : 'eager'}
           className="h-[76%] w-[76%] object-contain"

@@ -57,7 +57,12 @@ interface Estado {
   revisao?: Revisao | null
 }
 
-const CHAVE = 'acerte-o-jogador:v1'
+/**
+ * Onde o estado fica no aparelho. A versão no padrão UOL (`/uol/`) usa outra
+ * chave, com o prefixo dos jogos UOL: as duas versões rodam no mesmo endereço
+ * durante a comparação, e uma partida jogada numa não aparece na outra.
+ */
+export const CHAVE = 'acerte-o-jogador:v1'
 
 const estatisticaZerada = (): Estatistica => ({
   jogadas: 0,
@@ -89,9 +94,9 @@ const estadoInicial = (): Estado => ({
 })
 
 /** localStorage pode estar bloqueado (aba anônima, cookies desligados) — o jogo segue sem histórico. */
-export function carregar(diaAtual: string): Estado {
+export function carregar(diaAtual: string, chave = CHAVE): Estado {
   try {
-    const bruto = localStorage.getItem(CHAVE)
+    const bruto = localStorage.getItem(chave)
     if (!bruto) return { ...estadoInicial(), dia: diaAtual }
     const salvo = JSON.parse(bruto) as Estado
     if (salvo.versao !== 1) return { ...estadoInicial(), dia: diaAtual }
@@ -108,11 +113,20 @@ export function carregar(diaAtual: string): Estado {
   }
 }
 
-export function salvar(estado: Estado): void {
+export function salvar(estado: Estado, chave = CHAVE): void {
   try {
-    localStorage.setItem(CHAVE, JSON.stringify(estado))
+    localStorage.setItem(chave, JSON.stringify(estado))
   } catch {
     // sem espaço ou sem permissão: a partida continua válida em memória
+  }
+}
+
+/** Apaga o estado guardado; o reset do host UOL usa isto. */
+export function apagar(chave = CHAVE): void {
+  try {
+    localStorage.removeItem(chave)
+  } catch {
+    // sem permissão: não havia o que apagar
   }
 }
 

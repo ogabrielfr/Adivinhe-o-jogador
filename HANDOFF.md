@@ -115,12 +115,14 @@ vezes vem 429) e `ogabrielfr.github.io`.
 
 ### 0. O que vem agora: o design system do cliente
 
-O cliente vai mandar um pacote de design system para o jogo usar. Ficou para
-depois das mudanças de 05/11 (900 jogadores, escudos, atualização, botão de
-revisão, planilha) e das rodadas de marcações de nível, que estão no ar. O
-visual hoje vem de `src/index.css` (as
-cores `relva`, `cal`, `dica`, as classes `t-rotulo`, `t-camisa`, `t-nota`) e
-das classes Tailwind dos componentes em `src/componentes/`.
+**O design system chegou (30/11): é o padrão de jogos UOL**, e o cliente pediu
+uma segunda versão para comparar com a atual em tempo real. Ela está no ar em
+`/uol/` (README, "A versão no padrão de jogos UOL"). Decisões dele: manter o
+tema verde (exceção a aprovar com o UOL), foco no título ao trocar de tela
+como manda o padrão, e compartilhar só pelas redes do padrão. Se ele gostar,
+a versão UOL vira a principal; se não, ela sai sem tocar na outra. O jogo é um
+só (`src/logica/useJogo.ts`); só a apresentação difere entre `src/componentes/`
+e `src/uol/`.
 
 **E o jogo vai para o site do cliente** (avisado em 24/11). Lá não há GitHub
 Actions, e a manutenção da base tem que ser trocar arquivo. Hoje a base está
