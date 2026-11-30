@@ -101,8 +101,31 @@ if (fenomeno && cristiano) {
   if (!jogoAceita(cristiano, 'cristiano ronaldo')) { console.log('"cristiano ronaldo" não acerta o Cristiano'); ronaldo++ }
 }
 
+/**
+ * Apelidos que viraram acerto (30/11): o "Dibu Martínez" que o cliente pediu,
+ * os da lista curada, o nome do Transfermarkt ("Mané Garrincha", "Pep
+ * Guardiola") e o nome curto de quem divide um pedaço com um apelido novo — o
+ * "Mané" do Sadio Mané continua acertando direto no dia dele.
+ */
+const APELIDOS_NO_JOGO = [
+  ['emiliano-martinez', 'dibu martinez'], ['emiliano-martinez', 'Dibu Martínez'], ['emiliano-martinez', 'dibu'],
+  ['sergio-aguero', 'kun aguero'], ['cristiano-ronaldo', 'CR7'], ['vinicius-junior', 'vini jr'],
+  ['neymar', 'neymar jr'], ['garrincha', 'mané garrincha'], ['josep-guardiola', 'pep guardiola'],
+  ['sadio-mane', 'mané'], ['guilherme-arana', 'arana'], ['enzo-fernandez', 'fernández'],
+]
+let apelidos = 0
+for (const [id, palpite] of APELIDOS_NO_JOGO) {
+  const j = JOGADORES.find((x) => x.id === id)
+  if (!j) { console.log(`${id} não está na biblioteca`); apelidos++; continue }
+  if (!jogoAceita(j, palpite)) { console.log(`"${palpite}" não acerta ${j.nome}`); apelidos++ }
+}
+// e o pedaço dividido pede desempate no dia do outro: "mané" no dia do Garrincha
+const garrincha = JOGADORES.find((j) => j.id === 'garrincha')
+if (garrincha && jogoAceita(garrincha, 'mané')) { console.log('"mané" acerta o Garrincha sem pedir desempate'); apelidos++ }
+console.log(apelidos ? `\n${apelidos} apelidos com problema` : `os ${APELIDOS_NO_JOGO.length} apelidos conferidos acertam`)
+
 // o deploy roda este teste; sem código de saída, uma falha passava calada
-if (falhas || bloqueados || ronaldo) process.exitCode = 1
+if (falhas || bloqueados || ronaldo || apelidos) process.exitCode = 1
 
 // e um pedaço ambíguo continua pedindo desempate
 const doisHenriques = JOGADORES.filter((j) => normalizar(j.nome) === 'henrique')

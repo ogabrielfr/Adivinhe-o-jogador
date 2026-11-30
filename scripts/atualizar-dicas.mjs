@@ -26,16 +26,17 @@ import {
 } from './transfermarkt.mjs'
 import {
   montarDicas, fatosDoHistorico, papelConhecido, escalaDosFatos, naturalidadeSegura, nomeDoPais,
-  titulosConferidos, papelDe, candidatosDaSegunda, anoDaEdicao,
+  titulosConferidos, papelNaDica, candidatosDaSegunda, anoDaEdicao,
 } from './dicas.mjs'
-import { semALetra } from './letra-do-nome.mjs'
+import { semALetra, sobrenomeNaTela } from './letra-do-nome.mjs'
 import { torneiosDe, torneiosQueContam } from './torneios.mjs'
 import { CARREIRA_FIXA } from './carreiras-corrigidas.mjs'
 import { lerBiblioteca, gravarBiblioteca, idTmDe } from './biblioteca.mjs'
 import { criarResolvedor } from './resolver-clube.mjs'
 import { nomeCurto } from './nomes-curtos.mjs'
 import { NOME_FIXO } from './nomes-fixos.mjs'
-import { latinizar } from '../src/logica/texto.ts'
+import { APELIDOS_CONHECIDOS } from './apelidos-conhecidos.mjs'
+import { latinizar, normalizar } from '../src/logica/texto.ts'
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -222,6 +223,8 @@ for (const j of jogadores) {
     dados: {
       ...m,
       posicao: perfil?.posicao ?? m.posicao,
+      // as posições secundárias: o ponta que também jogou de lateral (ids da API)
+      lados: perfil?.lados ?? [],
       pais: paisPorId(selecaoDe.get(j.id)?.nascimento) ?? nomeDoPais(perfil?.nacionalidade) ?? m.pais,
       jogosSelecao: sel.jogos, golsSelecao: sel.gols, selecao: sel.pais, fatos, paises,
       naturalidade: naturalidadeSegura(
@@ -332,6 +335,21 @@ for (const { jogador: j, perfil, dados } of coletado) {
     renomeados++
   }
   dados.nomeNaTela = j.nome
+  // quem é conhecido pelo sobrenome ganha a letra dele no fim da segunda dica
+  dados.sobrenomeNaTela = sobrenomeNaTela(j.nome, perfil)
+
+  /**
+   * O nome do Transfermarkt vale como palpite também quando é o mais longo:
+   * o jogo mostra "Garrincha", e quem digita "Mané Garrincha" acertou. Junto
+   * vêm os apelidos curados ("Dibu Martínez", "Kun"). Escrita repetida —
+   * com e sem acento — fica uma vez só.
+   */
+  const vistos = new Set()
+  j.apelidos = [...j.apelidos, nomeTm, ...(APELIDOS_CONHECIDOS[j.id] ?? [])]
+    .filter(Boolean)
+    .map((a) => a.replace(/\s+/g, ' ').trim().toLowerCase())
+    .filter((a) => normalizar(a) !== normalizar(j.nome) || j.apelidos.includes(a))
+    .filter((a) => !vistos.has(normalizar(a)) && vistos.add(normalizar(a)))
 
   // DICA=id mostra os fatos que o jogador tinha, a faixa e a nota de cada um
   if (process.env.DICA === id) console.log(id, candidatosDaSegunda(dados, escala))
@@ -365,7 +383,7 @@ let complementos = 0
 for (const { jogador: j, perfil, clubeMarcante } of coletado) {
   delete j.complemento
   if (porNome.get(chaveDoNome(j.nome)) < 2) continue
-  const partes = [papelDe(perfil?.posicao), clubeMarcante].filter(Boolean)
+  const partes = [papelNaDica(perfil?.posicao, perfil?.lados), clubeMarcante].filter(Boolean)
   if (partes.length) {
     j.complemento = partes.join(', ')
     complementos++

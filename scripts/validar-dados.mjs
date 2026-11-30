@@ -2,11 +2,12 @@
 import { readdirSync, existsSync, readFileSync } from 'node:fs'
 import { JOGADORES } from '../src/dados/jogadores.ts'
 import { CLUBES } from '../src/dados/clubes.ts'
-import { formasDerivadas, formasExatas } from '../src/logica/texto.ts'
+import { formasDerivadas, formasExatas, normalizar as normalizarPalpite } from '../src/logica/texto.ts'
 import { dataDoDia, numeroDoDia } from '../src/logica/sorteio.ts'
 import { NIVEIS } from '../src/dados/tipos.ts'
 import { defeitoDoSvg } from './svg-escudo.mjs'
-import { fraseDaLetra } from './letra-do-nome.mjs'
+import { defeitoDaLetra } from './letra-do-nome.mjs'
+import { APELIDOS_CONHECIDOS } from './apelidos-conhecidos.mjs'
 
 const erros = []
 const avisos = []
@@ -27,15 +28,14 @@ for (const j of JOGADORES) {
   if (!Array.isArray(j.dicas) || j.dicas.length !== 2) erros.push(`${j.id}: precisa de duas dicas`)
   else if (j.dicas.some((d) => !d?.trim())) erros.push(`${j.id}: dica vazia`)
   /**
-   * A segunda dica termina com a letra do nome que o jogo mostra — o único
-   * pedaço do nome que pode aparecer, e de propósito (opção escolhida pelo
-   * cliente em novembro de 2026). Nome trocado em `nomes-fixos.mjs` sem
-   * refazer as dicas deixaria a letra errada.
+   * A segunda dica termina com a letra do nome que o jogo mostra — ou a do
+   * sobrenome, para quem é conhecido por ele —, o único pedaço do nome que
+   * pode aparecer, e de propósito (opção escolhida pelo cliente em novembro de
+   * 2026). Nome trocado em `nomes-fixos.mjs` sem refazer as dicas deixaria a
+   * letra errada.
    */
-  const letra = fraseDaLetra(j.nome)
-  if (Array.isArray(j.dicas) && letra && !String(j.dicas[1] ?? '').endsWith(letra)) {
-    erros.push(`${j.id}: a 2ª dica não termina com "${letra}" (rode npm run dicas)`)
-  }
+  const defeito = Array.isArray(j.dicas) ? defeitoDaLetra(j.nome, j.dicas[1]) : null
+  if (defeito) erros.push(`${j.id}: a 2ª dica ${defeito}`)
 
   // nenhuma das duas pode entregar o nome do jogador nem o de um clube exibido
   for (const [i, bruta] of (j.dicas ?? []).entries()) {
@@ -66,6 +66,20 @@ for (const j of JOGADORES) {
         erros.push(`${j.id}: a ${qual} cita o clube "${nome}"`)
       }
     }
+  }
+}
+
+/**
+ * Os apelidos curados entram na biblioteca pelo `npm run dicas`. Apelido na
+ * lista e fora da biblioteca é palpite certo recusado no jogo: o "Dibu
+ * Martínez" que motivou a lista.
+ */
+for (const [id, lista] of Object.entries(APELIDOS_CONHECIDOS)) {
+  const j = JOGADORES.find((x) => x.id === id)
+  if (!j) { avisos.push(`apelidos-conhecidos: "${id}" não está na biblioteca`); continue }
+  const guardados = new Set(formasExatas(j.nome, j.apelidos))
+  for (const a of lista) {
+    if (!guardados.has(normalizarPalpite(a))) erros.push(`${id}: o apelido "${a}" não está nos palpites aceitos (rode npm run dicas)`)
   }
 }
 

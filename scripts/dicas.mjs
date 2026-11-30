@@ -16,8 +16,9 @@
  * A dica nunca cita o nome do jogador, e só cita um clube à mostra para dizer
  * o que ele fez ali — título, jogos, tempo de casa; quem garante isso é
  * `npm run validar-dados`. A única exceção ao nome é deliberada: a segunda
- * dica termina com a letra com que ele começa ("O nome começa com R."), pedido
- * do cliente de novembro de 2026 para a segunda dica direcionar mais.
+ * dica termina com a letra com que ele começa ("O nome começa com R.") — ou o
+ * sobrenome, para quem é conhecido por ele ("O sobrenome começa com M.") —,
+ * pedido do cliente de novembro de 2026 para a segunda dica direcionar mais.
  */
 import { NAO_E_CLUBE, jaAconteceu } from './transfermarkt.mjs'
 import { fraseDaLetra } from './letra-do-nome.mjs'
@@ -70,7 +71,8 @@ const POSICAO_TM = {
   'segundo atacante': 'Atacante', ataque: 'Atacante', defesa: 'Zagueiro',
   // o site abrevia: "Defensor - Lateral Dir.", "Atacante - Seg. Atacante"
   'lateral dir.': 'Lateral', 'lateral esq.': 'Lateral',
-  'seg. atacante': 'Atacante', 'meia direita': 'Ponta', 'meia esquerda': 'Ponta',
+  // o meia aberto do 4-4-2: é ponta só quando o perfil diz que ele jogou na ponta (`papelNaDica`)
+  'seg. atacante': 'Atacante', 'meia direita': 'Meio-campista', 'meia esquerda': 'Meio-campista',
   'meia central': 'Meio-campista', defensor: 'Zagueiro',
   // e às vezes com hífen: "Atacante - Ponta-Esquerda"
   'ponta-direita': 'Ponta', 'ponta-esquerda': 'Ponta', libero: 'Zagueiro',
@@ -90,6 +92,33 @@ export function papelDe(bruto) {
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .toLowerCase().trim()
   return POSICAO[chave] ?? null
+}
+
+/**
+ * Ids de posição da API do Transfermarkt: 4 e 5 são os laterais, 8 e 9 os
+ * meias abertos (meia direita e meia esquerda), 11 e 12 os pontas.
+ */
+const LATERAIS = new Set([4, 5])
+const PONTAS = new Set([11, 12])
+
+/**
+ * A posição da primeira dica, com as secundárias do perfil.
+ *
+ * Só a principal dizia "Ponta" para quem a torcida conhece como lateral — o
+ * Apodi, o Ilsinho, o Jorge Wagner, o Zé Roberto. Quem joga aberto e tem
+ * lateral entre as posições secundárias vira "Ponta e lateral". E o meia
+ * aberto ("Meia Direita", o David Beckham) só é ponta quando também jogou na
+ * ponta; sem isso, é meio-campista.
+ */
+export function papelNaDica(posicao, lados = []) {
+  const papel = papelDe(posicao)
+  if (!papel) return null
+  const detalhe = String(posicao).split(' - ').pop().trim()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  const meiaAberto = detalhe === 'meia direita' || detalhe === 'meia esquerda'
+  const base = meiaAberto && lados.some((l) => PONTAS.has(l)) ? 'Ponta' : papel
+  const aberto = meiaAberto || base === 'Ponta'
+  return aberto && lados.some((l) => LATERAIS.has(l)) ? `${base} e lateral` : base
 }
 
 /** Países que não levam artigo: "em Portugal", não "no Portugal". */
@@ -1099,8 +1128,8 @@ export function montarDicas(dados, escala = null, evitar = null) {
  * jogador defendeu é de outro país, isso entra: "brasileiro que defendeu a
  * seleção russa" situa muito mais que qualquer um dos dois fatos sozinho.
  */
-function primeiraDica({ posicao, pais, nasc, selecao }) {
-  const papel = papelDe(posicao)
+function primeiraDica({ posicao, lados, pais, nasc, selecao }) {
+  const papel = papelNaDica(posicao, lados)
   const origem = pais ? (pais === 'Brasil' ? 'brasileiro' : `nascido ${ondeNasceu(pais)}`) : null
   const sujeito = papel
     ? `${papel}${origem ? ` ${origem}` : ''}`
@@ -1127,7 +1156,8 @@ function primeiraDica({ posicao, pais, nasc, selecao }) {
  * jogou, gols, seleção —, e empréstimo e dinheiro só para quem não tem nada
  * acima (os grupos estão em `nota`). Em novembro de 2026 o cliente pediu que a
  * segunda dica direcionasse mais, e ela passou a terminar com a letra com que
- * o nome começa.
+ * o nome começa — a do sobrenome, para quem é conhecido por ele
+ * (`letra-do-nome.mjs`).
  */
 function segundaDica(dados, escala, evitar) {
   /**
@@ -1135,7 +1165,7 @@ function segundaDica(dados, escala, evitar) {
    * dicas dos outros (`evitar`): dois jogadores com os mesmos dois fatos
    * continuam sendo dica repetida, mesmo com letras diferentes.
    */
-  const letra = fraseDaLetra(dados.nomeNaTela)
+  const letra = fraseDaLetra(dados.nomeNaTela, dados.sobrenomeNaTela)
   const comLetra = (texto) => (letra ? `${texto} ${letra}` : texto)
   const fatos = fatosDaSegunda(dados, escala, evitar)
   return fatos ? comLetra(fatos) : letra ?? 'Não temos outro fato desse jogador.'

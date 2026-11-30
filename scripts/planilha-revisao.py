@@ -118,7 +118,7 @@ def aba_de_instrucoes(livro, contagem, total, novos):
         (None, None),
         ('Clubes da carreira', 'Na ordem em que o jogo mostra os escudos, com o nome que aparece embaixo de cada um.'),
         ('Dica 1', 'Posição, país de nascimento e ano; a seleção, quando ele defendeu a de outro país.'),
-        ('Dica 2', 'O fato que aproxima do acerto: gol em final, título, jogos por um clube.'),
+        ('Dica 2', 'O fato que aproxima do acerto (gol em final, título, jogos por um clube) e a letra do nome, ou a do sobrenome para quem é conhecido por ele.'),
         ('Id', 'O código do jogador na biblioteca; ajuda a achar o registro na hora de corrigir.'),
         (None, None),
         ('Fonte', 'Carreiras, títulos e jogos: Transfermarkt. Gerada por scripts/planilha-revisao.py.'),

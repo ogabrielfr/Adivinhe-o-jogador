@@ -845,7 +845,8 @@ export async function clubesDoTransfermarkt(ids) {
 }
 
 /**
- * Nome, posição, nacionalidade, naturalidade e pé, do perfil.
+ * Nome (com sobrenome e nome artístico), posição (e as secundárias),
+ * nacionalidade, naturalidade e pé, do perfil.
  *
  * Vêm daqui e não do Wikidata porque lá as propriedades aceitam vários
  * valores e a escolha do primeiro saía errada: o Zico aparecia como "nascido
@@ -868,8 +869,9 @@ export async function perfilDoTransfermarkt(tmId) {
   if (existsSync(arquivo)) {
     try {
       const guardado = JSON.parse(readFileSync(arquivo, 'utf8'))
-      // perfil gravado do site, com a nacionalidade por extenso: vale rebuscar pela API
-      if ('nacionalidadeId' in guardado) perfil = guardado
+      // perfil gravado do site, com a nacionalidade por extenso, ou de antes das
+      // posições secundárias e do sobrenome: vale rebuscar pela API
+      if ('nacionalidadeId' in guardado && 'lados' in guardado && 'sobrenome' in guardado) perfil = guardado
     } catch {
       // cache corrompido: busca de novo
     }
@@ -880,8 +882,13 @@ export async function perfilDoTransfermarkt(tmId) {
     const atributos = dados.attributes ?? {}
     perfil = {
       nome: dados.name ?? null,
+      // para a letra da segunda dica: quem joga com nome artístico é conhecido por ele inteiro
+      sobrenome: dados.lastName?.trim() || null,
+      nomeArtistico: dados.artistName?.trim() || null,
       // sem posição exata, o site mostrava o setor ("Atacante")
       posicao: atributos.position?.name ?? atributos.positionGroupName ?? null,
+      // as posições secundárias, pelo id da API: o ponta que também jogou de lateral
+      lados: [atributos.firstSidePositionId, atributos.secondSidePositionId].filter((id) => id > 0),
       nacionalidadeId: dados.nationalityDetails?.nationalities?.nationalityId || null,
       naturalidade: dados.birthPlaceDetails?.placeOfBirth?.trim() || null,
       pe: atributos.preferredFoot?.name ?? null,

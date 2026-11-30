@@ -356,8 +356,9 @@ A primeira é de propósito pobre — posição, país e ano de nascimento. Não
 identifica ninguém sozinha; serve para quem olhou o mural e não faz ideia de
 que década está vendo. A segunda leva os dois melhores fatos do jogador, sem
 apresentação — quem pediu a segunda já leu a primeira —, e **termina com a
-letra com que o nome começa** ("O nome começa com R."; ver "A segunda dica que
-direciona", abaixo).
+letra com que o nome começa** ("O nome começa com R.") ou, para quem é
+conhecido pelo sobrenome, **com a do sobrenome** ("O sobrenome começa com M.";
+ver "A segunda dica que direciona", abaixo).
 
 Tudo verificável, do histórico do Transfermarkt e do Wikidata — **nunca texto
 gerado**, que é a mesma classe de erro que carreira inventada, só que mais
@@ -413,6 +414,18 @@ posição em português, como no site ("Lateral Esq.", "Centroavante"). Não do
 Wikidata: lá as propriedades aceitam vários valores e pegar o
 primeiro saía errado — o Zico aparecia como "nascido em Portugal" na mesma
 frase que citava a seleção brasileira.
+
+**A posição leva as secundárias do perfil (30/11).** Só a principal dizia
+"Ponta" para quem a torcida conhece como lateral — o cliente notou. O perfil da
+API traz até duas posições secundárias (`lados`, guardadas no cache do perfil),
+e `papelNaDica`, em `scripts/dicas.mjs`, junta as duas coisas: quem joga aberto
+e tem lateral entre as secundárias vira "Ponta e lateral" (Apodi, Jorge Wagner,
+Yago Pikachu, Jesús Navas, Cuadrado, Rodrigo Taddei, Pavón) ou "Meio-campista e
+lateral" (Zé Roberto, Ilsinho). E o meia aberto do Transfermarkt ("Meia
+Direita") só é ponta quando também jogou na ponta: o David Beckham passou a
+"Meio-campista". Mudaram dez primeiras dicas. Quem foi lateral e o
+Transfermarkt não registra como tal — o Michel Bastos da Copa de 2010 — continua
+"Ponta": a dica diz o que a fonte diz.
 
 **O país da primeira dica é o de nascimento**, não a nacionalidade. Com a
 nacionalidade, o Mário Fernandes, de São Caetano do Sul, saía "nascido na
@@ -490,6 +503,27 @@ duas propostas, a que **muda os fatos e acrescenta a letra do nome**:
   direciona e vale para os 900: sozinha, corta para cerca de um décimo dos nomes
   (A abre 97, R 85, M 84). É a única parte do nome que pode aparecer numa dica,
   e o `validar-dados` confere que ela bate com o nome.
+- **A letra do sobrenome (30/11).** A letra era sempre a do primeiro nome:
+  "O nome começa com E" para o Emiliano Martínez, que a torcida chama de
+  Martínez ou de Dibu. O cliente estranhou. "A última palavra" não resolve —
+  erraria o Roberto Carlos, o Renato Gaúcho, o Vinícius Júnior —, mas o
+  Transfermarkt separa nome e sobrenome e marca quem joga com **nome
+  artístico** (`nomeArtistico` e `sobrenome`, guardados no cache do perfil).
+  Quem tem nome artístico é conhecido por ele inteiro e continua com a letra
+  do nome (os 123 de nome composto são todos brasileiros: Roberto Carlos, Alex
+  Sandro, Luís Fabiano). Os outros terminam com "O sobrenome começa com M.",
+  desde que o sobrenome seja o fim do nome que o jogo mostra: 510 dicas, das
+  quais 489 mudaram de letra (Cristiano Ronaldo, de C para R; Esteban
+  Cambiasso, de E para C). A partícula faz parte do sobrenome, como na fala:
+  "van Dijk" começa com V, "di María" com D. Ficam com a letra do nome o nome de
+  uma palavra, o trocado em `nomes-fixos.mjs` (Marcelo Moreno, registrado como
+  Martins) e o coreano, que põe a família na frente (Son Heung-min). A
+  dificuldade não muda: continua uma letra. O limite honesto: brasileiro sem
+  nome artístico cadastrado passa a ter a letra do sobrenome mesmo quando a
+  torcida usa o primeiro nome — o Antônio Carlos Zago ganhou "O sobrenome
+  começa com Z", o que é verdade, mas ajuda menos. O `validar-dados` confere,
+  só com a biblioteca, que a letra do nome é a primeira e a do sobrenome é de
+  uma palavra depois da primeira.
 - **O clube em que mais jogou, a partir de 50 jogos**: "O clube em que mais
   jogou foi o Chelsea: mais de 100 jogos e mais de 10 gols." Diz qual escudo do
   mural é o dele. "O clube em que mais jogou" só quando dá para afirmar — o
@@ -551,6 +585,26 @@ contígua de palavras do nome e qualquer palavra que identifique sozinha — é 
 que faz "ter Stegen" acertar "Marc-André ter Stegen", "van Dijk" acertar
 "Virgil van Dijk" e "de Bruyne" acertar "Kevin De Bruyne". Partícula sozinha
 ("ter", "van", "de") não vale.
+
+**O nome do Transfermarkt também vale (30/11)**, mesmo quando é o mais longo:
+o jogo mostra "Garrincha", e quem digita "Mané Garrincha" acerta — antes
+errava. O mesmo para "Pep Guardiola", "Cláudio Taffarel", "Heurelho Gomes",
+"Márcio Amoroso" e mais seis. `npm run dicas` junta o nome aos apelidos.
+
+**Apelido conhecido vale como acerto (30/11).** O cliente pediu "Dibu Martínez"
+para o Emiliano Martínez. A lista curada está em
+`scripts/apelidos-conhecidos.mjs`: cerca de 70 jogadores, como Kun Agüero, CR7,
+Vini Jr, Neymar Jr, Fideo, Pipita, Batigol, Cholo, Loco Abreu, Animal, Pet,
+Baixinho, Galinho, Ibra, Lewa, Zizou e Kvara. A fonte principal foram os
+"também conhecido como" do Wikidata, que **não entram sozinhos**: trazem
+vandalismo e nome de registro de cinco palavras, e cada palavra vira pedaço
+aceito, o que tornaria ambíguos "santos" e "silva". Apelido que é pedaço do
+nome de outro jogador faz o jogo pedir desempate. Por isso o Sadio Mané, o
+Guilherme Arana e o Enzo Fernández ganharam o nome curto como apelido: "Mané",
+"Arana" e "Fernández" continuam acertando direto no dia deles. O
+`validar-dados` confere que todo apelido da lista está na biblioteca, e o
+`teste-palpites` guarda os casos. Tirar um apelido da lista não o tira da
+biblioteca: apague também em `src/dados/jogadores.json`.
 
 **Nome canônico sempre ganha, mesmo repetido.** Há dois Adrianos e dois Freds
 na biblioteca; quem digita "Adriano" no dia de um deles não tem como ser mais

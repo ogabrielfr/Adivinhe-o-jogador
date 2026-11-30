@@ -98,7 +98,7 @@ vezes vem 429) e `ogabrielfr.github.io`.
 - **Um resolvedor de clube só** (`scripts/resolver-clube.mjs`) para gerar, reparar e repor. Casa por id do Transfermarkt; por nome, só com nome contido, país e época conferidos.
 - **Mapa do Transfermarkt conferido por duas testemunhas** (`npm run mapa-tm`): o Wikidata diz de quem é cada id, e o par que ele desmente sai; o nome que o próprio Transfermarkt dá ao id é conferido para todo id em uso, e o que não bate vai para uma lista de leitura. Foi essa lista que achou o CRB do Marcos Rocha ligado ao Brasil de Pelotas e o Instituto do Dybala ao Central Córdoba.
 - **Catálogo de 5650 clubes de 87 países**, sendo 1204 brasileiros. Dos 1082 que o jogo usa, três ficam com o brasão desenhado: o Miami FC de 2006, de propósito (as duas fontes mostram o escudo do Fort Lauderdale Strikers, que o clube virou depois), e o Toronto Italia do Mazzola e o Olimpia de Minas do Abreu, que o Transfermarkt não tem escudo. O Elche voltou a aparecer e o Palmeiras está com o escudo de depois de 2012, com a estrela vermelha.
-- **Duas dicas por jogador.** A primeira diz posição, país de **nascimento** e ano, e, quando o jogador defendeu a seleção de outro país, qual ("Lateral brasileiro nascido em 1990, que defendeu a seleção russa"). A segunda abre com o **fato específico** que o cliente pediu — gol em final, título com ano e clube, clube de que foi ídolo em jogos ("Campeão da Libertadores de 2013 pelo Atlético-MG e de 2020 e 2021 pelo Palmeiras. Fez mais de 300 jogos pelo Palmeiras.") —, depois o que aponta um escudo (o clube em que mais jogou, a partir de 50 jogos; gols na carreira; seleção com os gols) e **termina com a letra do nome** ("O nome começa com R.", desde 27/11 — opção escolhida pelo cliente para a segunda dica direcionar mais; README, "A segunda dica que direciona"). Tudo do Transfermarkt: página de títulos, registro de partidas e API.
+- **Duas dicas por jogador.** A primeira diz posição, país de **nascimento** e ano, e, quando o jogador defendeu a seleção de outro país, qual ("Lateral brasileiro nascido em 1990, que defendeu a seleção russa"). A segunda abre com o **fato específico** que o cliente pediu — gol em final, título com ano e clube, clube de que foi ídolo em jogos ("Campeão da Libertadores de 2013 pelo Atlético-MG e de 2020 e 2021 pelo Palmeiras. Fez mais de 300 jogos pelo Palmeiras.") —, depois o que aponta um escudo (o clube em que mais jogou, a partir de 50 jogos; gols na carreira; seleção com os gols) e **termina com a letra do nome** ("O nome começa com R.", desde 27/11 — opção escolhida pelo cliente para a segunda dica direcionar mais; README, "A segunda dica que direciona"). Desde 30/11, quem é conhecido pelo sobrenome termina com **a letra do sobrenome** ("O sobrenome começa com M."): o Transfermarkt separa nome e sobrenome e marca quem joga com nome artístico (Roberto Carlos, Renato Gaúcho), que continua com a letra do nome. A posição da primeira dica leva as secundárias do perfil: "Ponta e lateral" para o Apodi e outros oito que só apareciam como "Ponta". Tudo do Transfermarkt: página de títulos, registro de partidas e API.
 - **Estatísticas com tela própria**, no rodapé da tela inicial: partidas, aproveitamento, sequência atual e maior, e em que chute acertou, por nível.
 - **Prévia do link no WhatsApp**: tags `og:` no `index.html` e `public/previa.png`, gerada por `npm run previa`.
 - **Homônimo com complemento na revelação**: quem divide o nome com outro jogador ganha uma linha embaixo dele ("Lateral, Barcelona").
@@ -106,7 +106,8 @@ vezes vem 429) e `ogabrielfr.github.io`.
 - **A página recarrega na virada do dia**, para aba esquecida no celular não mostrar biblioteca velha.
 - **Nome curto embaixo do escudo** (`scripts/nomes-curtos.mjs`): o nome que o torcedor fala, na tela e na dica — "Inter de Limeira", não "Associação Atlética Internacional (Limeira)". O catálogo guarda o nome inteiro, que é o que casa com as fontes.
 - `npm run validar-dados` confere integridade e recusa dica que entregue nome de jogador ou clube visível.
-- `npm run teste-nomes` (71 casos) testa o comparador de nomes de clube; `npm run teste-palpites` (25 casos) testa a aceitação de palpite.
+- **Apelidos que valem como acerto** (30/11): "Dibu Martínez", "Kun Agüero", "CR7", "Mané Garrincha" e cerca de 70 outros, numa lista curada (`scripts/apelidos-conhecidos.mjs`), mais o nome que o Transfermarkt dá ao jogador ("Pep Guardiola"). `npm run dicas` junta os dois aos palpites aceitos; o `validar-dados` confere.
+- `npm run teste-nomes` (71 casos) testa o comparador de nomes de clube; `npm run teste-palpites` (25 casos e 12 apelidos) testa a aceitação de palpite.
 - `npm run teste-visual` roda a partida ponta a ponta no Chromium e salva capturas.
 
 ---
@@ -268,7 +269,7 @@ dados, com o peso que as marcações deram.
 
 ### 3. Texto que vem das fontes e lê mal
 
-- **Posição vem do Transfermarkt** e às vezes soa estranha em português de jogo: o Neymar aparece como "Meia".
+- **Posição vem do Transfermarkt** e às vezes soa estranha em português de jogo: o Neymar aparece como "Meia". As secundárias corrigem o caso do lateral que aparecia como "Ponta" (30/11), mas só quando o Transfermarkt as registra: o Michel Bastos, lateral da seleção em 2010, continua "Ponta".
 
 ### 4. Tamanho do repositório
 
