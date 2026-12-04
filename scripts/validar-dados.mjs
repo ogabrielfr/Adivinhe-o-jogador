@@ -6,7 +6,7 @@ import { formasDerivadas, formasExatas, normalizar as normalizarPalpite } from '
 import { dataDoDia, numeroDoDia } from '../src/logica/sorteio.ts'
 import { NIVEIS } from '../src/dados/tipos.ts'
 import { defeitoDoSvg } from './svg-escudo.mjs'
-import { defeitoDaLetra } from './letra-do-nome.mjs'
+import { defeitoDaLetra, CONHECIDO_COMO, parteConhecida } from './letra-do-nome.mjs'
 import { APELIDOS_CONHECIDOS } from './apelidos-conhecidos.mjs'
 
 const erros = []
@@ -67,6 +67,16 @@ for (const j of JOGADORES) {
       }
     }
   }
+}
+
+/**
+ * A parte do nome pela qual o jogador é conhecido tem que estar no nome da
+ * tela, no começo ou no fim; nome trocado depois deixaria a letra sem regra.
+ */
+for (const [id, parte] of Object.entries(CONHECIDO_COMO)) {
+  const j = JOGADORES.find((x) => x.id === id)
+  if (!j) avisos.push(`CONHECIDO_COMO: "${id}" não está na biblioteca`)
+  else if (!parteConhecida(j.nome, parte)) erros.push(`${id}: "${parte}" (CONHECIDO_COMO) não é o começo nem o fim de "${j.nome}"`)
 }
 
 /**

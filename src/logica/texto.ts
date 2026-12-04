@@ -143,3 +143,86 @@ export function formasDerivadas(nome: string, apelidos: readonly string[]): stri
 export function formasAceitas(nome: string, apelidos: readonly string[]): string[] {
   return [...formasExatas(nome, apelidos), ...formasDerivadas(nome, apelidos)]
 }
+
+/** O jogador como a decisão do palpite precisa dele. */
+interface ComNome {
+  id: string
+  nome: string
+  apelidos: readonly string[]
+}
+
+/**
+ * As tabelas da biblioteca que decidem um palpite. `diario.ts` monta uma vez
+ * com a biblioteca inteira; o `teste-palpites` monta com esta mesma função.
+ */
+export interface TabelasDePalpite {
+  /** forma que serve a mais de um jogador, como nome inteiro ou como pedaço */
+  ambiguos: ReadonlySet<string>
+  /** nome inteiro (o canônico ou um apelido) e de quem ele é */
+  nomesInteiros: ReadonlyMap<string, ReadonlySet<string>>
+  /** pedaço do nome que algum jogador mostra na tela */
+  pedacosDaTela: ReadonlySet<string>
+}
+
+export function montarTabelasDePalpite(jogadores: readonly ComNome[]): TabelasDePalpite {
+  const donos = new Map<string, Set<string>>()
+  const nomesInteiros = new Map<string, Set<string>>()
+  const pedacosDaTela = new Set<string>()
+  const anotar = (mapa: Map<string, Set<string>>, forma: string, id: string) => {
+    if (!mapa.has(forma)) mapa.set(forma, new Set())
+    mapa.get(forma)!.add(id)
+  }
+  for (const j of jogadores) {
+    const exatas = formasExatas(j.nome, j.apelidos)
+    for (const f of [...formasDerivadas(j.nome, j.apelidos), ...exatas]) anotar(donos, f, j.id)
+    for (const f of exatas) anotar(nomesInteiros, f, j.id)
+    for (const f of formasDerivadas(j.nome, [])) pedacosDaTela.add(f)
+  }
+  return {
+    ambiguos: new Set([...donos].filter(([, ids]) => ids.size > 1).map(([f]) => f)),
+    nomesInteiros,
+    pedacosDaTela,
+  }
+}
+
+export type Veredito = 'acertou' | 'ambiguo' | 'errou'
+
+/**
+ * O que o jogo responde a um palpite já normalizado, no dia de `jogador`.
+ *
+ * Pedaço do nome que o jogo mostra acerta, mesmo dividido com outros: quem
+ * digita "Arthur" no dia do Arthur Melo, que é como ele é conhecido, acertou
+ * — antes o jogo pedia o nome completo porque existem outros dois Arthurs, e
+ * o cliente achou que barrava um acerto (04/12). A exceção é o pedaço que é o
+ * nome inteiro de outro jogador: "Ronaldo" no dia do Cristiano é o Fenômeno,
+ * "Diego" no dia do Diego Costa é o Diego do Santos, e aí o jogo pergunta
+ * qual.
+ *
+ * O mesmo pedaço no dia de quem não o tem é palpite errado, e gasta chute.
+ * Pedir desempate ali contaria de graça que o jogador do dia não é nenhum dos
+ * Arthurs — bastaria digitar "Silva", "Lucas" e "Gabriel" para eliminar
+ * dezenas de nomes sem custo. O desempate fica para o nome inteiro de um que
+ * é pedaço de outro, e para pedaço de nome de registro dividido ("Oliveira"),
+ * que aparece em qualquer dia e por isso não conta nada.
+ */
+export function julgarPalpite(jogador: ComNome, palpite: string, tabelas: TabelasDePalpite): Veredito {
+  // o nome inteiro dele, canônico ou apelido, mesmo que outro se chame igual
+  if (formasExatas(jogador.nome, jogador.apelidos).some((alvo) => pareceIgual(palpite, alvo))) return 'acertou'
+
+  // pedaço do nome da tela, desde que não seja o nome inteiro de outro jogador
+  const nomeDeOutro = (forma: string) =>
+    [...(tabelas.nomesInteiros.get(forma) ?? [])].some((id) => id !== jogador.id)
+  if (formasDerivadas(jogador.nome, []).some((alvo) => pareceIgual(palpite, alvo) && !nomeDeOutro(alvo))) {
+    return 'acertou'
+  }
+
+  // pedaço da tela de outro jogador, que não é nome inteiro de ninguém: errou
+  if (tabelas.pedacosDaTela.has(palpite) && !tabelas.nomesInteiros.has(palpite)) return 'errou'
+
+  if (tabelas.ambiguos.has(palpite)) return 'ambiguo'
+
+  // pedaço do nome de registro ou de um apelido, só dele
+  return formasDerivadas(jogador.nome, jogador.apelidos).some((alvo) => pareceIgual(palpite, alvo))
+    ? 'acertou'
+    : 'errou'
+}

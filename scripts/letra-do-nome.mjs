@@ -24,6 +24,12 @@
  * registro não bate com o da tela) e nome coreano, que põe a família na
  * frente, ficam com a letra do nome.
  *
+ * A regra erra com quem é conhecido pelo primeiro nome sem ter nome artístico
+ * no Transfermarkt — o Antônio Carlos Zago saía com "O sobrenome começa com
+ * Z", e o cliente corrigiu (04/12) — e com o sobrenome que a torcida fala sem
+ * a partícula: Arrascaeta, não "de Arrascaeta". `CONHECIDO_COMO` guarda a
+ * parte do nome pela qual cada um desses é conhecido.
+ *
  * Fica fora de dicas.mjs porque o `validar-dados` também usa: a frase da dica
  * tem que bater com o nome, e um nome trocado em `nomes-fixos.mjs` sem refazer
  * as dicas deixaria a letra errada.
@@ -39,23 +45,63 @@ export function inicialDoNome(nome) {
   return null
 }
 
+/**
+ * A parte do nome da tela pela qual o jogador é conhecido, quando a regra do
+ * Transfermarkt escolheria a outra. Começo do nome dá a letra do nome; fim,
+ * a do sobrenome. O `validar-dados` confere que cada uma bate com a tela.
+ */
+export const CONHECIDO_COMO = {
+  // pelo primeiro nome
+  'antonio-carlos-zago': 'Antônio Carlos',
+  'james-rodriguez': 'James',
+  'lautaro-martinez': 'Lautaro',
+  'alexis-sanchez': 'Alexis',
+  'memphis-depay': 'Memphis',
+  'thiago-alcantara': 'Thiago',
+  'juanfran-torres': 'Juanfran',
+  'brahim-diaz': 'Brahim',
+  'saul-niguez': 'Saúl',
+  'cedric-soares': 'Cédric',
+  'sokratis-papastathopoulos': 'Sokratis',
+  // pelo sobrenome sem a partícula
+  'giorgian-de-arrascaeta': 'Arrascaeta',
+}
+
 const chave = (texto) => String(texto ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '')
   .toLowerCase().replace(/\s+/g, ' ').trim()
+
+/** O fim do nome da tela que bate com `parte`, a partir da segunda palavra; ou null. */
+function fimDoNome(nome, parte) {
+  const palavras = String(nome ?? '').trim().split(/\s+/)
+  for (let i = 1; i < palavras.length; i++) {
+    const fim = palavras.slice(i).join(' ')
+    if (chave(fim) === chave(parte)) return fim
+  }
+  return null
+}
+
+/**
+ * Onde `CONHECIDO_COMO` aponta no nome da tela: 'nome' (o começo), o fim que
+ * vira sobrenome, ou null quando a parte não está no nome.
+ */
+export function parteConhecida(nome, parte) {
+  if (!parte) return null
+  if (chave(nome) === chave(parte) || chave(nome).startsWith(`${chave(parte)} `)) return 'nome'
+  return fimDoNome(nome, parte)
+}
 
 /**
  * O sobrenome como aparece na tela, ou null quando a letra deve ser a do nome.
  * `perfil` é o do Transfermarkt: `sobrenome` e `nomeArtistico`.
  * "Emiliano Martínez" + Martínez -> "Martínez"; "Virgil van Dijk" + van Dijk
- * -> "van Dijk"; "Roberto Carlos" (nome artístico) -> null.
+ * -> "van Dijk"; "Roberto Carlos" (nome artístico) -> null. Quem está em
+ * `CONHECIDO_COMO` segue a parte guardada lá.
  */
-export function sobrenomeNaTela(nome, perfil) {
+export function sobrenomeNaTela(nome, perfil, id = null) {
+  const conhecido = parteConhecida(nome, CONHECIDO_COMO[id])
+  if (conhecido) return conhecido === 'nome' ? null : conhecido
   if (!perfil?.sobrenome || perfil.nomeArtistico) return null
-  const palavras = String(nome ?? '').trim().split(/\s+/)
-  for (let i = 1; i < palavras.length; i++) {
-    const fim = palavras.slice(i).join(' ')
-    if (chave(fim) === chave(perfil.sobrenome)) return fim
-  }
-  return null
+  return fimDoNome(nome, perfil.sobrenome)
 }
 
 /** A frase que fecha a segunda dica: "O nome começa com R." ou "O sobrenome começa com M." */

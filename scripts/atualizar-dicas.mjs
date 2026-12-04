@@ -336,7 +336,7 @@ for (const { jogador: j, perfil, dados } of coletado) {
   }
   dados.nomeNaTela = j.nome
   // quem é conhecido pelo sobrenome ganha a letra dele no fim da segunda dica
-  dados.sobrenomeNaTela = sobrenomeNaTela(j.nome, perfil)
+  dados.sobrenomeNaTela = sobrenomeNaTela(j.nome, perfil, j.id)
 
   /**
    * O nome do Transfermarkt vale como palpite também quando é o mais longo:

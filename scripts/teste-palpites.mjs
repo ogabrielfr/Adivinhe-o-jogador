@@ -55,26 +55,12 @@ console.log(falhas ? `\n${falhas} de ${total} falharam` : `\ntodos os ${total} p
  * específico sem saber o nome de registro.
  */
 const { JOGADORES } = await import('../src/dados/jogadores.ts')
-const { formasExatas, formasDerivadas } = await import('../src/logica/texto.ts')
+const { montarTabelasDePalpite, julgarPalpite } = await import('../src/logica/texto.ts')
 
-// mesma conta que diario.ts faz; refeita aqui porque ele importa sem extensão
-const donos = new Map()
-for (const j of JOGADORES) {
-  for (const f of [...formasDerivadas(j.nome, j.apelidos), ...formasExatas(j.nome, j.apelidos)]) {
-    if (!donos.has(f)) donos.set(f, new Set())
-    donos.get(f).add(j.id)
-  }
-}
-const PALPITES_AMBIGUOS = new Set([...donos].filter(([, ids]) => ids.size > 1).map(([f]) => f))
-
-/** A mesma decisão que App.tsx toma, para o teste medir o comportamento real. */
-function jogoAceita(jogador, palpite) {
-  const p = normalizar(palpite)
-  const exato = formasExatas(jogador.nome, jogador.apelidos).some((a) => pareceIgual(p, a))
-  if (exato) return true
-  if (PALPITES_AMBIGUOS.has(p)) return false
-  return formasDerivadas(jogador.nome, jogador.apelidos).some((a) => pareceIgual(p, a))
-}
+// as mesmas tabelas e a mesma decisão do jogo (diario.ts e useJogo.ts)
+const TABELAS = montarTabelasDePalpite(JOGADORES)
+const julgar = (jogador, palpite) => julgarPalpite(jogador, normalizar(palpite), TABELAS)
+const jogoAceita = (jogador, palpite) => julgar(jogador, palpite) === 'acertou'
 
 let bloqueados = 0
 for (const j of JOGADORES) {
@@ -124,8 +110,41 @@ const garrincha = JOGADORES.find((j) => j.id === 'garrincha')
 if (garrincha && jogoAceita(garrincha, 'mané')) { console.log('"mané" acerta o Garrincha sem pedir desempate'); apelidos++ }
 console.log(apelidos ? `\n${apelidos} apelidos com problema` : `os ${APELIDOS_NO_JOGO.length} apelidos conferidos acertam`)
 
+/**
+ * Pedaço do nome que o jogo mostra acerta, mesmo dividido com outros (04/12):
+ * o cliente chutou "Arthur" no dia do Arthur Melo e o jogo pediu o nome
+ * completo. No dia de quem não tem o pedaço, o mesmo chute é erro, e não
+ * desempate: desempate grátis contaria que o jogador do dia não é nenhum dos
+ * Arthurs. O nome inteiro de outro jogador continua pedindo desempate.
+ */
+const VEREDITOS = [
+  ['arthur-henrique-ramos-de-oliveira-melo', 'arthur', 'acertou'],
+  ['arthur-mendonca-cabral', 'arthur', 'acertou'],
+  ['messi', 'arthur', 'errou'],
+  ['james-rodriguez', 'james', 'acertou'],
+  ['fernando-torres', 'torres', 'acertou'],
+  ['lucas-moura', 'lucas', 'acertou'],
+  ['vinicius-junior', 'vinícius', 'acertou'],
+  ['cristiano-ronaldo', 'cristiano', 'acertou'],
+  ['juninho-pernambucano', 'juninho', 'acertou'],
+  ['antonio-carlos-zago', 'antônio carlos', 'acertou'],
+  ['giorgian-de-arrascaeta', 'arrascaeta', 'acertou'],
+  ['cristiano-ronaldo', 'ronaldo', 'ambiguo'],
+  ['diego-costa', 'diego', 'ambiguo'],
+  ['garrincha', 'mané', 'ambiguo'],
+  ['messi', 'ronaldo', 'ambiguo'],
+]
+let vereditos = 0
+for (const [id, palpite, esperado] of VEREDITOS) {
+  const j = JOGADORES.find((x) => x.id === id)
+  if (!j) { console.log(`${id} não está na biblioteca`); vereditos++; continue }
+  const v = julgar(j, palpite)
+  if (v !== esperado) { console.log(`"${palpite}" no dia de ${j.nome}: ${v}, esperado ${esperado}`); vereditos++ }
+}
+console.log(vereditos ? `\n${vereditos} vereditos errados` : `os ${VEREDITOS.length} vereditos de pedaço e desempate conferem`)
+
 // o deploy roda este teste; sem código de saída, uma falha passava calada
-if (falhas || bloqueados || ronaldo || apelidos) process.exitCode = 1
+if (falhas || bloqueados || ronaldo || apelidos || vereditos) process.exitCode = 1
 
 // e um pedaço ambíguo continua pedindo desempate
 const doisHenriques = JOGADORES.filter((j) => normalizar(j.nome) === 'henrique')

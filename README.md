@@ -518,12 +518,21 @@ duas propostas, a que **muda os fatos e acrescenta a letra do nome**:
   "van Dijk" começa com V, "di María" com D. Ficam com a letra do nome o nome de
   uma palavra, o trocado em `nomes-fixos.mjs` (Marcelo Moreno, registrado como
   Martins) e o coreano, que põe a família na frente (Son Heung-min). A
-  dificuldade não muda: continua uma letra. O limite honesto: brasileiro sem
-  nome artístico cadastrado passa a ter a letra do sobrenome mesmo quando a
-  torcida usa o primeiro nome — o Antônio Carlos Zago ganhou "O sobrenome
-  começa com Z", o que é verdade, mas ajuda menos. O `validar-dados` confere,
-  só com a biblioteca, que a letra do nome é a primeira e a do sobrenome é de
-  uma palavra depois da primeira.
+  dificuldade não muda: continua uma letra. O `validar-dados` confere, só com
+  a biblioteca, que a letra do nome é a primeira e a do sobrenome é de uma
+  palavra depois da primeira.
+- **Quem a regra erra (04/12).** O Transfermarkt não marca nome artístico em
+  todo mundo que é conhecido pelo primeiro nome: o Antônio Carlos Zago saiu
+  com "O sobrenome começa com Z", e o cliente corrigiu para A. E a torcida
+  fala "Arrascaeta", sem o "de" que o Transfermarkt guarda no sobrenome: o
+  cliente pediu A, não D. `CONHECIDO_COMO`, em `scripts/letra-do-nome.mjs`,
+  guarda a parte do nome pela qual o jogador é conhecido — começo do nome dá a
+  letra do nome, fim dá a do sobrenome. Entraram os dois e os que a revisão
+  dos 510 achou no mesmo caso, todos conhecidos pelo primeiro nome: James
+  Rodríguez, Lautaro Martínez, Alexis Sánchez, Memphis Depay, Thiago
+  Alcântara, Juanfran, Brahim Díaz, Saúl Ñíguez, Cédric Soares e Sokratis. O
+  `validar-dados` confere que cada parte guardada é o começo ou o fim do nome
+  da tela.
 - **O clube em que mais jogou, a partir de 50 jogos**: "O clube em que mais
   jogou foi o Chelsea: mais de 100 jogos e mais de 10 gols." Diz qual escudo do
   mural é o dele. "O clube em que mais jogou" só quando dá para afirmar — o
@@ -608,8 +617,25 @@ biblioteca: apague também em `src/dados/jogadores.json`.
 
 **Nome canônico sempre ganha, mesmo repetido.** Há dois Adrianos e dois Freds
 na biblioteca; quem digita "Adriano" no dia de um deles não tem como ser mais
-específico, então acerta. O pedido de desempate fica só para pedaço de nome que
-serve a mais de um. `npm run teste-palpites` guarda os casos.
+específico, então acerta.
+
+**Pedaço do nome da tela acerta, mesmo dividido (04/12).** O cliente chutou
+"Arthur" no dia do Arthur Melo, que é como ele é conhecido, e o jogo pediu o
+nome completo, porque há outros dois Arthurs. Agora o pedaço do nome que o
+jogo mostra acerta no dia do dono: "Arthur" para o Arthur Melo, "James" para
+o James Rodríguez, "Torres" para o Fernando Torres, "Lucas" para o Lucas
+Moura. A exceção é o pedaço que é o **nome inteiro de outro jogador**:
+"Ronaldo" no dia do Cristiano é o Fenômeno, "Diego" no dia do Diego Costa é o
+Diego do Santos, e aí o jogo pergunta qual. No dia de quem não tem o pedaço, o
+mesmo chute é **erro e gasta chute** — pedir desempate ali contaria de graça
+que o jogador do dia não é nenhum dos Arthurs, e "Silva", "Lucas" e "Gabriel"
+eliminariam dezenas de nomes sem custo. O desempate continua para o nome
+inteiro de um que é pedaço de outro e para pedaço de nome de registro
+dividido ("Oliveira"), que valem igual em qualquer dia e por isso não contam
+nada. Mudaram 427 pares de jogador e pedaço; o custo é que "Lucas" passa a
+acertar qualquer um dos 12 Lucas no dia dele, mesmo de quem pensou em outro.
+A decisão inteira está em `julgarPalpite` (`src/logica/texto.ts`), que o jogo
+e o `teste-palpites` usam.
 
 **Na revelação, o homônimo ganha uma linha embaixo do nome**: posição e o clube
 em que mais jogou — "Centroavante, Inter de Milão" para o Imperador, "Lateral,

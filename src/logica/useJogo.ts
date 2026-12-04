@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { NIVEIS } from '../dados/tipos'
 import type { Jogador, Nivel } from '../dados/tipos'
-import { chaveDoDia, jogadorDaRevisao, jogadorDoDia, jogadorPorId, numeroDoDia, PALPITES_AMBIGUOS } from './diario'
-import { formasDerivadas, formasExatas, normalizar, pareceIgual } from './texto'
+import { chaveDoDia, jogadorDaRevisao, jogadorDoDia, jogadorPorId, numeroDoDia, TABELAS_DE_PALPITE } from './diario'
+import { julgarPalpite, normalizar } from './texto'
 import { carregar, CHAVE, DICAS, partidaNova, registrarResultado, salvar, TENTATIVAS } from './armazenamento'
 import type { Estado, Partida } from './armazenamento'
 
@@ -106,16 +106,13 @@ export function useJogo({ chaveLocal = CHAVE, gravar = true, virada = 'recarrega
       const jogador = jogadores[nivel]
 
       /**
-       * O nome canônico e os apelidos declarados ganham direto: se o palpite é
-       * o nome do jogador, acertou, mesmo que outro jogador da biblioteca se
-       * chame igual. O desempate só faz sentido para pedaço de nome.
+       * O nome, os apelidos e o pedaço do nome da tela acertam ("Arthur" no
+       * dia do Arthur Melo); o nome inteiro de outro jogador pede desempate
+       * ("Ronaldo" no dia do Cristiano). As regras estão em `julgarPalpite`.
        */
-      const exato = formasExatas(jogador.nome, jogador.apelidos)
-        .some((alvo) => pareceIgual(palpite, alvo))
-      if (!exato && PALPITES_AMBIGUOS.has(palpite)) return 'ambiguo'
-
-      const acertou = exato ||
-        formasDerivadas(jogador.nome, jogador.apelidos).some((alvo) => pareceIgual(palpite, alvo))
+      const veredito = julgarPalpite(jogador, palpite, TABELAS_DE_PALPITE)
+      if (veredito === 'ambiguo') return 'ambiguo'
+      const acertou = veredito === 'acertou'
 
       /**
        * O resultado sai do estado que está na tela, antes de pedir a
