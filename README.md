@@ -1157,8 +1157,13 @@ O que segue o padrão:
   (`utm_source={rede}-network`, `utm_medium=compartilhar_conteudo`,
   `utm_campaign=organica`, `utm_content=geral`); janela bloqueada mostra aviso;
 - **contrato do iframe**: monta em `#app`; `syncHeight(null, true)` no primeiro
-  mount e um único observador de tamanho na raiz depois; a virada do dia troca
-  os jogadores por dentro, sem recarregar o iframe; estado em
+  mount e um único observador de tamanho na raiz depois; dentro do iframe, a
+  virada do dia troca os jogadores por dentro, sem recarregar; fora dele (a
+  prévia em `/uol/`), a página recarrega como a outra versão — uma aba aberta
+  em 30/11 mostrou o Apodi de 04/12 com a dica de antes da correção, porque
+  trocava de dia com a biblioteca velha na memória. No iframe do UOL o mesmo
+  risco existe quando a biblioteca muda; resolve com os dados vindo do host
+  (`GAME_DATA`) ou com o host recarregando o iframe; estado em
   `UOLGames-acerte-o-jogador`; `window.isReset` ou `?reset` apagam o estado e
   suspendem a gravação; arquivos com o nome fixo que o carregador espera,
   `assets/index.js` e `assets/index.css`.

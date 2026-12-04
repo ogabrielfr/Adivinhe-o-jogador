@@ -51,6 +51,18 @@ export function emModoReset(): boolean {
 }
 
 /**
+ * O jogo está dentro de um iframe — o do host UOL. Sem acesso à janela de cima
+ * (outra origem), também é iframe.
+ */
+export function dentroDeIframe(): boolean {
+  try {
+    return window.self !== window.top
+  } catch {
+    return true
+  }
+}
+
+/**
  * O endereço público do jogo, para o compartilhamento. Dentro do iframe o
  * `location` é o endereço interno, que não serve para ninguém: o host informa o
  * público em `GAME_DATA.urlPublica`. Na prévia do GitHub, é a própria página.

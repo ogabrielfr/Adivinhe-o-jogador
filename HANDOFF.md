@@ -103,7 +103,7 @@ vezes vem 429) e `ogabrielfr.github.io`.
 - **Prévia do link no WhatsApp**: tags `og:` no `index.html` e `public/previa.png`, gerada por `npm run previa`.
 - **Homônimo com complemento na revelação**: quem divide o nome com outro jogador ganha uma linha embaixo dele ("Lateral, Barcelona").
 - **Volta de empréstimo com jogo entra na carreira**: o registro de partidas guarda o dia de cada jogo, e a volta ao clube dono aparece quando há jogo entre a volta e a saída seguinte (o Marcos Rocha voltou ao Atlético-MG e jogou 275 vezes). Mudou 47 carreiras.
-- **A página recarrega na virada do dia**, para aba esquecida no celular não mostrar biblioteca velha.
+- **A página recarrega na virada do dia**, para aba esquecida no celular não mostrar biblioteca velha. A `/uol/` também, quando aberta fora de um iframe (desde 04/12: uma aba de 30/11 mostrou o Apodi com a dica antiga); dentro do iframe do UOL ela troca de dia por dentro, e a biblioteca nova depende do host.
 - **Nome curto embaixo do escudo** (`scripts/nomes-curtos.mjs`): o nome que o torcedor fala, na tela e na dica — "Inter de Limeira", não "Associação Atlética Internacional (Limeira)". O catálogo guarda o nome inteiro, que é o que casa com as fontes.
 - `npm run validar-dados` confere integridade e recusa dica que entregue nome de jogador ou clube visível.
 - **Pedaço do nome da tela acerta** (04/12): "Arthur" no dia do Arthur Melo, "James" no do James Rodríguez. Só o nome inteiro de outro jogador pede desempate ("Ronaldo" no dia do Cristiano); no dia de quem não tem o pedaço, o chute é erro e gasta chute, para o desempate não virar sonda grátis. Regras em `julgarPalpite` (`src/logica/texto.ts`).

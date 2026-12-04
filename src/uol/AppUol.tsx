@@ -3,7 +3,7 @@ import { NIVEIS } from '../dados/tipos'
 import type { Nivel } from '../dados/tipos'
 import { apagar } from '../logica/armazenamento'
 import { useJogo } from '../logica/useJogo'
-import { emModoReset, liberarAltura, sincronizarAltura } from './embed'
+import { dentroDeIframe, emModoReset, liberarAltura, sincronizarAltura } from './embed'
 import { Capa } from './Capa'
 import { Partida } from './Partida'
 import { Estatisticas } from './Estatisticas'
@@ -21,7 +21,10 @@ type Tela = { qual: 'capa' } | { qual: 'partida'; nivel: Nivel } | { qual: 'esta
  * - ao trocar de tela, o foco vai para o título dela — não para o campo de
  *   chute, que abriria o teclado do celular e rolaria a página do UOL;
  * - a altura é avisada ao host no primeiro mount e a cada mudança de tamanho;
- * - a virada do dia acontece por dentro, sem recarregar o iframe;
+ * - dentro do iframe, a virada do dia acontece por dentro, sem recarregar;
+ *   fora dele (a prévia do GitHub), a página recarrega como na outra versão —
+ *   uma aba aberta em 30/11 mostrou o Apodi de 04/12 com a dica de antes da
+ *   correção, porque trocava de dia com a biblioteca velha na memória;
  * - o reset do host apaga o estado e suspende a gravação.
  */
 export function AppUol() {
@@ -31,7 +34,7 @@ export function AppUol() {
     if (ativo) apagar(CHAVE_UOL)
     return ativo
   })
-  const jogo = useJogo({ chaveLocal: CHAVE_UOL, gravar: !reset, virada: 'trocar' })
+  const jogo = useJogo({ chaveLocal: CHAVE_UOL, gravar: !reset, virada: dentroDeIframe() ? 'trocar' : 'recarregar' })
   const [tela, setTela] = useState<Tela>({ qual: 'capa' })
 
   const raiz = useRef<HTMLDivElement>(null)
