@@ -98,6 +98,13 @@
     "2026-12-26": {"facil":"roger-ibanez","intermediario":"juan-roman-riquelme","dificil":"mario-mandzukic"},
     "2026-12-27": {"facil":"thiago-neves","intermediario":"christian-eriksen","dificil":"mason-mount"},
     "2026-12-28": {"facil":"ricardinho","intermediario":"marcelo-martins","dificil":"aleksandar-mitrovic"},
-    "2026-12-29": {"facil":"lucas-paqueta","intermediario":"cesar-azpilicueta","dificil":"milan-baros"}
+    "2026-12-29": {"facil":"lucas-paqueta","intermediario":"cesar-azpilicueta","dificil":"milan-baros"},
+    "2026-12-30": {"facil":"khvicha-kvaratskhelia","intermediario":"fernando-reges","dificil":"andre-cruz"},
+    "2026-12-31": {"facil":"darwin-nunez","intermediario":"lyanco","dificil":"rodrigo-moledo"},
+    "2027-01-01": {"facil":"yerry-mina","intermediario":"andre-santos","dificil":"david-trezeguet"},
+    "2027-01-02": {"facil":"mineiro","intermediario":"luis-henrique","dificil":"daniel-carvalho"},
+    "2027-01-03": {"facil":"bruno-henrique","intermediario":"fabio-cannavaro","dificil":"claudio-marchisio"},
+    "2027-01-04": {"facil":"ze-roberto","intermediario":"ze-elias","dificil":"andre-dias"},
+    "2027-01-05": {"facil":"hugo-souza","intermediario":"claudio-bravo","dificil":"kalidou-koulibaly"}
   }
 }
