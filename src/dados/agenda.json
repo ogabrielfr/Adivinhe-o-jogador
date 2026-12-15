@@ -105,6 +105,14 @@
     "2027-01-02": {"facil":"mineiro","intermediario":"luis-henrique","dificil":"daniel-carvalho"},
     "2027-01-03": {"facil":"bruno-henrique","intermediario":"fabio-cannavaro","dificil":"claudio-marchisio"},
     "2027-01-04": {"facil":"ze-roberto","intermediario":"ze-elias","dificil":"andre-dias"},
-    "2027-01-05": {"facil":"hugo-souza","intermediario":"claudio-bravo","dificil":"kalidou-koulibaly"}
+    "2027-01-05": {"facil":"hugo-souza","intermediario":"claudio-bravo","dificil":"kalidou-koulibaly"},
+    "2027-01-06": {"facil":"paul-pogba","intermediario":"nicolas-anelka","dificil":"riyad-mahrez"},
+    "2027-01-07": {"facil":"rafael-toloi","intermediario":"gianluca-zambrotta","dificil":"ruben-dias"},
+    "2027-01-08": {"facil":"david-beckham","intermediario":"john-terry","dificil":"arda-turan"},
+    "2027-01-09": {"facil":"messi","intermediario":"david-villa","dificil":"youri-tielemans"},
+    "2027-01-10": {"facil":"paolo-guerrero","intermediario":"landon-donovan","dificil":"samir-handanovic"},
+    "2027-01-11": {"facil":"cassio","intermediario":"cleber-santana","dificil":"toninho-cerezo"},
+    "2027-01-12": {"facil":"rafael-cabral","intermediario":"nicolas-otamendi","dificil":"bruno-peres"},
+    "2027-01-13": {"facil":"bruno-guimaraes","intermediario":"javier-pastore","dificil":"marcos-senna"}
   }
 }
