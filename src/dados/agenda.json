@@ -113,6 +113,12 @@
     "2027-01-10": {"facil":"paolo-guerrero","intermediario":"landon-donovan","dificil":"samir-handanovic"},
     "2027-01-11": {"facil":"cassio","intermediario":"cleber-santana","dificil":"toninho-cerezo"},
     "2027-01-12": {"facil":"rafael-cabral","intermediario":"nicolas-otamendi","dificil":"bruno-peres"},
-    "2027-01-13": {"facil":"bruno-guimaraes","intermediario":"javier-pastore","dificil":"marcos-senna"}
+    "2027-01-13": {"facil":"bruno-guimaraes","intermediario":"javier-pastore","dificil":"marcos-senna"},
+    "2027-01-14": {"facil":"lucas-verissimo","intermediario":"bebeto","dificil":"bordon"},
+    "2027-01-15": {"facil":"marquinhos","intermediario":"antonio-rudiger","dificil":"hidetoshi-nakata"},
+    "2027-01-16": {"facil":"virgil-van-dijk","intermediario":"fabio","dificil":"tete"},
+    "2027-01-17": {"facil":"luis-figo","intermediario":"bruno-fernandes","dificil":"antonio-conte"},
+    "2027-01-18": {"facil":"cole-palmer","intermediario":"leandro-paredes","dificil":"leandro-euzebio"},
+    "2027-01-19": {"facil":"renato-augusto","intermediario":"ashley-cole","dificil":"carlos-eduardo"}
   }
 }
