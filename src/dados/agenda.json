@@ -1,12 +1,5 @@
 {
   "dias": {
-    "2026-09-22": {"facil":"wesley-sneijder","intermediario":"careca","dificil":"domingos-antonio-da-guia"},
-    "2026-09-23": {"facil":"filipe-luis","intermediario":"marcel-desailly","dificil":"mario-fernandes"},
-    "2026-09-24": {"facil":"eder-militao","intermediario":"daniele-de-rossi","dificil":"arthur-maia"},
-    "2026-09-25": {"facil":"daniel-alves","intermediario":"dani-carvajal","dificil":"capone"},
-    "2026-09-26": {"facil":"oscar-dos-santos-emboaba-junior","intermediario":"cesar-sampaio","dificil":"fabinho-soldado"},
-    "2026-09-27": {"facil":"gilberto-silva","intermediario":"wayne-rooney","dificil":"mark-van-bommel"},
-    "2026-09-28": {"facil":"david-luiz","intermediario":"garrincha","dificil":"javier-zanetti"},
     "2026-09-29": {"facil":"gerson","intermediario":"frenkie-de-jong","dificil":"gary-lineker"},
     "2026-09-30": {"facil":"toni-kroos","intermediario":"antonio-rudiger","dificil":"reinaldo"},
     "2026-10-01": {"facil":"julio-baptista","intermediario":"josep-guardiola","dificil":"park-ji-sung"},
@@ -119,6 +112,13 @@
     "2027-01-16": {"facil":"virgil-van-dijk","intermediario":"fabio","dificil":"tete"},
     "2027-01-17": {"facil":"luis-figo","intermediario":"bruno-fernandes","dificil":"antonio-conte"},
     "2027-01-18": {"facil":"cole-palmer","intermediario":"leandro-paredes","dificil":"leandro-euzebio"},
-    "2027-01-19": {"facil":"renato-augusto","intermediario":"ashley-cole","dificil":"carlos-eduardo"}
+    "2027-01-19": {"facil":"renato-augusto","intermediario":"ashley-cole","dificil":"carlos-eduardo"},
+    "2027-01-20": {"facil":"trent-alexander-arnold","intermediario":"rafael-alcantara","dificil":"florent-malouda"},
+    "2027-01-21": {"facil":"rafael-sobis","intermediario":"diego-lugano","dificil":"bruno-cortez"},
+    "2027-01-22": {"facil":"enzo-fernandez","intermediario":"xherdan-shaqiri","dificil":"leroy-sane"},
+    "2027-01-23": {"facil":"roberto-carlos","intermediario":"pedro-geromel","dificil":"marcel-desailly"},
+    "2027-01-24": {"facil":"arturo-vidal","intermediario":"edin-dzeko","dificil":"henrique-pacheco"},
+    "2027-01-25": {"facil":"gianluigi-donnarumma","intermediario":"brahim-diaz","dificil":"kenny-dalglish"},
+    "2027-01-26": {"facil":"nicolas-lodeiro","intermediario":"arjen-robben","dificil":"javier-zanetti"}
   }
 }
